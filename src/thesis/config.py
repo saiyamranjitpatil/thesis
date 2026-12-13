@@ -32,7 +32,7 @@ class Settings:
     def sec_user_agent(self) -> str:
         if not self.sec_contact_email:
             raise RuntimeError(
-                "SEC_CONTACT_EMAIL is not set. Copy .env.example to a local env file and fill it in."
+                "SEC_CONTACT_EMAIL is not set. See .env.example."
             )
         return f"THESIS research prototype {self.sec_contact_email}"
 
