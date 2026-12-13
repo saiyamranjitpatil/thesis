@@ -1,0 +1,13 @@
+# local secrets and personal configuration
+.env*
+!.env.example
+.venv/
+data/*
+!data/.gitkeep
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.sqlite3
+.DS_Store
+.streamlit/secrets.toml
