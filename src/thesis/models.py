@@ -79,3 +79,18 @@ class Financials(BaseModel):
 
     def series(self, metric: str) -> list[Fact]:
         return sorted((f for f in self.facts if f.metric == metric), key=lambda f: f.end)
+
+
+class Passage(BaseModel):
+    id: str = ""
+    text: str
+    section: str  # "10-K · Risk factors"
+    kind: Literal["filing", "guidance"] = "filing"
+    source: Source
+    topic: str = ""
+
+
+class FilingText(BaseModel):
+    passages: list[Passage]
+    documents: list[Source]
+    warnings: list[str] = Field(default_factory=list)
