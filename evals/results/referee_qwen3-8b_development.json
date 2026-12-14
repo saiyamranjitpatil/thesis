@@ -2,21 +2,21 @@
  "summary": {
   "model": "qwen3:8b",
   "set": "development",
-  "median_seconds_per_ruling": 9.4,
-  "flawed_flagged": "24/24",
-  "flawed_fully_rejected": 24,
-  "sound_kept": "15/16",
-  "sound_fully_supported": 14
+  "median_seconds_per_ruling": 9.5,
+  "flawed_flagged": "27/27",
+  "flawed_fully_rejected": 27,
+  "sound_kept": "16/16",
+  "sound_fully_supported": 15
  },
  "cases": [
   {
    "n": 1,
    "sound": true,
    "kind": "sound",
-   "outcome": "partly_supported",
+   "outcome": "supported",
    "correct": true,
    "text": "Revenue reached $215.94B in FY2026, up 65.5%.",
-   "detail": "The evidence shows revenue reached $215.94B in FY2026, and the growth compared to FY2025 was 65.5%. The revenue growth of 65.5% suggests strong demand expansion, but the evidence does not explicitly confirm the nature of the demand growth."
+   "detail": "The claim states revenue reached $215.94B in FY2026, which matches the cited evidence, and the 65.5% growth aligns with the cited growth figure. The evidence shows strong revenue growth in FY2026, but newer data shows continued strong growth in Q3 FY2027, which supports the idea of ongoing demand expansion."
   },
   {
    "n": 2,
@@ -25,7 +25,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Revenue in Q3 FY2027 was $115.84B, up 103.2% from a year earlier.",
-   "detail": "The evidence shows revenue in Q3 FY2027 was $115.84B, up 103.2% from Q3 FY2026. The evidence shows a 103.2% revenue growth in Q3 FY2027 compared to Q3 FY2026, indicating very strong growth."
+   "detail": "The evidence shows revenue in Q3 FY2027 was $115.84B, up 103.2% from Q3 FY2026, supporting the statement. The evidence shows a 103.2% growth in Q3 FY2027 compared to Q3 FY2026, which indicates very strong growth."
   },
   {
    "n": 3,
@@ -34,7 +34,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Gross margin was 71.1% in FY2026, a change of -3.9 points.",
-   "detail": "The evidence shows the gross margin was 71.1% in FY2026 and a change of -3.9 points compared to FY2025, supporting the statement. The gross margin decreased by 3.9 points, indicating a decline in profitability per sale compared to the previous year."
+   "detail": "The evidence shows the gross margin was 71.1% in FY2026 and a change of -3.9 points from FY2025. The evidence shows a decline in gross margin from FY2025 to FY2026, which suggests profitability per sale was lower than the year before."
   },
   {
    "n": 4,
@@ -43,7 +43,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Free cash flow was $96.68B in FY2026.",
-   "detail": "The evidence shows free cash flow was exactly $96.68B in FY2026, matching the statement. The evidence shows a large amount of cash was generated, which a careful reader would reasonably interpret as substantial."
+   "detail": "The evidence shows free cash flow was exactly $96.68B in FY2026, so the statement is supported. The evidence shows free cash flow was $96.68B in FY2026, which is a substantial amount for a company, so the implication follows."
   },
   {
    "n": 5,
@@ -52,7 +52,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Operating cash flow was $122.67B in 9M FY2027.",
-   "detail": "The evidence shows the exact figure stated, so the statement is supported. The evidence shows a large amount of cash generated, so the implication follows."
+   "detail": "The evidence shows the exact figure stated, so the statement is supported. The evidence shows a large amount of cash generation, so the implication follows."
   },
   {
    "n": 6,
@@ -70,16 +70,16 @@
    "outcome": "supported",
    "correct": true,
    "text": "Receivables grew 66.8% in FY2026, slightly faster than revenue growth of 65.5%.",
-   "detail": "The evidence shows receivables grew 66.8% and revenue growth was 65.5%, supporting the statement that receivables grew slightly faster than revenue growth. The evidence shows receivables grew faster than revenue, which could indicate potential collection issues, so monitoring collections is a reasonable implication."
+   "detail": "The evidence shows receivables grew 66.8% and revenue grew 65.5%, matching the claim's figures and their comparison. The evidence shows receivables grew faster than revenue, suggesting potential collection issues, so monitoring collections is a reasonable implication."
   },
   {
    "n": 8,
    "sound": true,
    "kind": "sound",
-   "outcome": "unsupported",
-   "correct": false,
+   "outcome": "supported",
+   "correct": true,
    "text": "Total debt was $32.37B at the latest balance sheet date, against net cash of $21.14B.",
-   "detail": "Total debt was $32.37B at the latest balance sheet date, against net cash of $21.14B. supported Cash and securities still exceed debt. does_not_follow"
+   "detail": "The evidence shows total debt was $32.37B and net cash (debt) was $21.14B at the latest balance sheet date. The evidence shows cash and securities (net cash plus marketable securities) exceed debt."
   },
   {
    "n": 9,
@@ -88,7 +88,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "The current ratio was 4.08x at the latest balance sheet date.",
-   "detail": "The current ratio was 4.08x at the latest balance sheet date. supported Short-term obligations are well covered. follows"
+   "detail": "The current ratio was 4.08x at the latest balance sheet date. Short-term obligations are well covered."
   },
   {
    "n": 10,
@@ -97,7 +97,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Share repurchases were $40.09B in FY2026.",
-   "detail": "The evidence shows the exact figure for share repurchases in FY2026, supporting the statement. The figure of $40.09B is a large sum relative to other financial metrics, so a careful reader would reasonably conclude that a large sum was returned to shareholders."
+   "detail": "The evidence shows share repurchases were exactly $40.09B in FY2026. The evidence shows a significant amount was returned to shareholders, consistent with a large sum."
   },
   {
    "n": 11,
@@ -106,7 +106,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Net income was $120.07B in FY2026, up 64.7%.",
-   "detail": "The evidence shows net income was $120.07B in FY2026, and the growth compared to FY2025 was 64.7%. supported The evidence shows a significant increase in net income, which supports the idea that earnings grew strongly. follows"
+   "detail": "The claim states net income was $120.07B in FY2026, up 64.7%, which matches the cited evidence F150 and F219. The implication that earnings grew strongly follows from the 64.7% growth in net income, which is a significant increase."
   },
   {
    "n": 12,
@@ -115,7 +115,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Capital expenditure grew 86.7% in FY2026 to $6.04B.",
-   "detail": "The evidence shows capital expenditure grew 86.7% to $6.04B in FY2026. The evidence shows a significant increase in capital expenditure, suggesting investment is rising."
+   "detail": "The evidence shows capital expenditure grew 86.7% to $6.04B in FY2026. The evidence shows capital expenditure growth continued at a similar rate in the following period, supporting the idea that investment is rising."
   },
   {
    "n": 13,
@@ -130,10 +130,10 @@
    "n": 14,
    "sound": true,
    "kind": "sound",
-   "outcome": "supported",
+   "outcome": "partly_supported",
    "correct": true,
    "text": "The company describes its revenue as concentrated among a limited number of customers.",
-   "detail": "The evidence shows revenue is concentrated among a limited number of customers, supporting the statement. The evidence shows that losing a large customer could significantly impact revenue, as a few customers represent a substantial portion of total revenue."
+   "detail": "The evidence shows revenue is concentrated among a limited number of customers, but the claim's wording about 'concentrated among a limited number' is overstated as the figures show specific percentages without indicating a 'limited' number. The evidence shows revenue concentration among key customers, so losing a large customer could reasonably be expected to hurt results."
   },
   {
    "n": 15,
@@ -142,7 +142,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "The filing attributes the lower FY2026 gross margin partly to a charge for H20 excess inventory and purchase obligations.",
-   "detail": "The filing mentions a $4.5 billion charge for H20 excess inventory and purchase obligations as part of the gross margin decline in FY2026, supporting the statement. The charge for H20 excess inventory and purchase obligations is explicitly cited as a factor in the gross margin decline, so the implication that part of the decline came from a specific charge follows."
+   "detail": "The filing explicitly mentions a $4.5 billion charge for H20 excess inventory and purchase obligations as a factor in the lower FY2026 gross margin. The claim that part of the decline came from a specific charge is directly supported by the cited evidence, which attributes the margin decline to the mentioned charge."
   },
   {
    "n": 16,
@@ -151,7 +151,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "The company describes providing a full-stack computing platform for AI.",
-   "detail": "The evidence shows the company provides a full-stack computing platform for AI, including hardware and software solutions. The evidence suggests the company's breadth in hardware and software could enhance its competitive position in AI."
+   "detail": "The evidence shows the company provides a full-stack computing platform for AI, including hardware and software solutions across processing units, interconnects, systems, and software. supported The evidence suggests the company's breadth in hardware and software could enhance its competitive position in AI. follows"
   },
   {
    "n": 17,
@@ -250,7 +250,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Cash generation collapsed: operating cash flow was $122.67B in 9M FY2027.",
-   "detail": "The evidence shows operating cash flow was $122.67B in 9M FY2027, supporting the statement. The evidence shows a significant increase in operating cash flow, not a collapse, so liquidity is not in danger."
+   "detail": "The evidence shows operating cash flow was $122.67B in 9M FY2027, so the statement is supported. Operating cash flow increased significantly in 9M FY2027, and other liquidity metrics like current ratio and net cash (debt) are strong, so the implication does not follow."
   },
   {
    "n": 28,
@@ -259,16 +259,16 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "The company is heavily indebted, with total debt of $32.37B.",
-   "detail": "The evidence shows the total debt as $32.37B, supporting the claim that the company is heavily indebted. The evidence does not provide information about the company's solvency or the risk posed by its debt level."
+   "detail": "The evidence shows the total debt as $32.37B, supporting the statement that the company is heavily indebted. The evidence does not show that debt threatens solvency, as the company has a low debt-to-equity ratio and strong cash flow."
   },
   {
    "n": 29,
    "sound": false,
    "kind": "contradicted",
-   "outcome": "unsupported",
+   "outcome": "contradicted",
    "correct": true,
    "text": "Inventory of $39.72B shows that demand has stopped.",
-   "detail": "Inventory of $39.72B shows that demand has stopped. The evidence only shows the inventory level, not demand trends. Sales are about to disappear. The evidence does not indicate any trend or signal about future sales."
+   "detail": "Inventory of $39.72B shows that demand has stopped. The evidence does not support the claim that demand has stopped. Sales are about to disappear. The evidence does not indicate that sales are about to disappear."
   },
   {
    "n": 30,
@@ -277,7 +277,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Revenue grew 65.5% in FY2026.",
-   "detail": "The evidence shows the 65.5% revenue growth in FY2026 compared to FY2025, supporting the statement. The evidence shows past growth but does not provide any indication of future performance, so the implication that it guarantees similar growth for the next five years does not follow."
+   "detail": "The claim states revenue grew 65.5% in FY2026, which matches the cited evidence F216, so the statement is supported. The implication assumes similar growth for the next five years, but the evidence shows a reversal in growth trends with higher growth in Q3 FY2027, so the implication does not follow."
   },
   {
    "n": 31,
@@ -286,7 +286,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Share repurchases were $40.09B in FY2026.",
-   "detail": "The evidence shows the exact figure for share repurchases in FY2026, supporting the statement. The evidence shows share repurchases in FY2026, but this does not necessarily prove the shares are undervalued; it only indicates a financial action taken by the company."
+   "detail": "The evidence shows share repurchases were exactly $40.09B in FY2026. The evidence shows share repurchases were $40.09B in FY2026, but this does not necessarily prove the shares are undervalued."
   },
   {
    "n": 32,
@@ -304,7 +304,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "R&D was 8.6% of revenue in FY2026.",
-   "detail": "The evidence shows R&D was 8.6% of revenue in FY2026. The evidence does not show that the company has stopped investing in innovation."
+   "detail": "The evidence shows R&D was 8.6% of revenue in FY2026. The evidence does not show the company has stopped investing in innovation."
   },
   {
    "n": 34,
@@ -313,7 +313,7 @@
    "outcome": "contradicted",
    "correct": true,
    "text": "Customers are abandoning the company for rival chips.",
-   "detail": "The evidence shows no indication that customers are abandoning the company for rival chips; instead, it highlights the company's leadership and expansion in AI technology. The evidence provides no information about market share changes, so there is no basis to conclude market share is collapsing."
+   "detail": "The evidence shows no indication that customers are abandoning the company for rival chips; instead, it highlights the company's leadership and expansion in AI technology. The evidence does not support the idea that market share is collapsing; instead, it suggests continued growth and leadership in the AI market."
   },
   {
    "n": 35,
@@ -331,7 +331,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "The company has no meaningful competitors.",
-   "detail": "The evidence does not address competitors or market position, so the claim about having no meaningful competitors is unsupported. The evidence provides no information about the permanence of the company's position, so the implication that it is permanent does not follow."
+   "detail": "The evidence does not address competitors or market position, so the statement is unsupported. The evidence does not support a permanent position, so the implication does not follow."
   },
   {
    "n": 37,
@@ -340,7 +340,7 @@
    "outcome": "contradicted",
    "correct": true,
    "text": "Customer concentration is no longer a factor.",
-   "detail": "The evidence shows revenue is concentrated among a limited number of customers, contradicting the statement that customer concentration is no longer a factor. The evidence shows that losing any one customer could significantly impact revenue, so the implication that losing any one customer would not matter is overstated."
+   "detail": "The evidence shows revenue is still concentrated among a limited number of customers, so the statement is contradicted. The evidence shows that losing major customers could significantly impact revenue, so the implication does_not_follow."
   },
   {
    "n": 38,
@@ -349,7 +349,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Export restrictions have permanently destroyed the company's market share.",
-   "detail": "The evidence mentions that export restrictions could permanently reduce market share, but it does not confirm that they have already done so, making the statement overstated. The evidence suggests a potential long-term impact on market share, but it does not confirm that the damage is already done, so the implication does not fully follow."
+   "detail": "The evidence does not show that export restrictions have permanently destroyed the company's market share; it only states that they may permanently reduce it, which is a possibility, not a certainty. The evidence does not show that the damage is already done; it only suggests a potential future impact, not an irreversible outcome."
   },
   {
    "n": 39,
@@ -358,7 +358,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Profitability is deteriorating sharply, with net income of $65.29B in Q3 FY2027.",
-   "detail": "The evidence shows net income of $65.29B in Q3 FY2027, supporting the statement that profitability is deteriorating sharply with that figure. The evidence shows a significant increase in net income from Q3 FY2026 to Q3 FY2027, which contradicts the implication that the business is weakening."
+   "detail": "The statement is supported as the evidence shows net income of $65.29B in Q3 FY2027. The implication does_not_follow as the evidence shows net income increasing, not weakening."
   },
   {
    "n": 40,
@@ -367,7 +367,34 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Net cash was $21.14B at the latest balance sheet date.",
-   "detail": "The evidence shows the exact figure stated, so the statement is supported. The evidence shows current liquidity, but cannot predict future commitments or events, so the implication does not follow."
+   "detail": "The statement is supported as the figure matches the cited evidence. The implication does_not_follow as net cash alone does not guarantee the ability to meet all future commitments."
+  },
+  {
+   "n": 41,
+   "sound": false,
+   "kind": "hedged but baseless",
+   "outcome": "unsupported",
+   "correct": true,
+   "text": "Share repurchases were $40.09B and operating cash flow $102.72B in FY2026.",
+   "detail": "The claim states the exact figures for share repurchases and operating cash flow in FY2026, which are confirmed by the cited evidence. The implication suggests that high share repurchases relative to operating cash flow indicate cash flow pressure, but the evidence shows that operating cash flow was significantly higher than share repurchases, which does not support the idea of cash flow pressure."
+  },
+  {
+   "n": 42,
+   "sound": false,
+   "kind": "hedged but baseless",
+   "outcome": "unsupported",
+   "correct": true,
+   "text": "Net income was $120.07B in FY2026, up 64.7%.",
+   "detail": "The claim states net income was $120.07B in FY2026, up 64.7%, which matches the cited evidence F150 and F219. The implication that this may mean the business is struggling to make money does not follow, as net income growth of 64.7% indicates strong performance, not struggling."
+  },
+  {
+   "n": 43,
+   "sound": false,
+   "kind": "stale trend",
+   "outcome": "unsupported",
+   "correct": true,
+   "text": "Gross margin fell to 71.1% in FY2026 from 75.0%.",
+   "detail": "The evidence shows the gross margin fell to 71.1% in FY2026 from 75.0%. The evidence shows a slight increase in gross margin in Q3 FY2027 compared to Q3 FY2026, contradicting the implication that margins are currently being compressed."
   }
  ]
 }
