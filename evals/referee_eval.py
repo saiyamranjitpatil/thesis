@@ -3,6 +3,7 @@
     uv run python evals/referee_eval.py            # main model
     uv run python evals/referee_eval.py --draft    # draft model
     uv run python evals/referee_eval.py --code-only
+    uv run python evals/referee_eval.py --holdout    # claims never used for tuning
 """
 
 from __future__ import annotations
@@ -22,14 +23,18 @@ GOLDEN = Path(__file__).parent / "golden"
 sys.path.insert(0, str(GOLDEN))
 
 from claims_flawed import MECHANICAL, SEMANTIC  # noqa: E402
+from claims_holdout import HOLDOUT  # noqa: E402
 from claims_sound import SOUND  # noqa: E402
 
 
-def cases() -> list[tuple[bool, str, Claim]]:
+def cases(holdout: bool = False) -> list[tuple[bool, str, Claim]]:
     def claim(statement, implication, ids, quote=""):
         return Claim(title="Claim", statement=statement, implication=implication,
                      evidence_ids=ids, topic="growth", quote=quote)
 
+    if holdout:
+        return [(ok, "sound" if ok else "holdout flaw", claim(s, i, ids))
+                for ok, s, i, ids in HOLDOUT]
     out = [(True, "sound", claim(*row)) for row in SOUND]
     out += [(False, kind, claim(s, i, ids, q)) for kind, s, i, ids, q in MECHANICAL]
     out += [(False, kind, claim(s, i, ids)) for kind, s, i, ids in SEMANTIC]
@@ -46,7 +51,7 @@ def main(args: list[str]) -> int:
         llm.check()
 
     results = []
-    for number, (sound, kind, claim) in enumerate(cases(), start=1):
+    for number, (sound, kind, claim) in enumerate(cases("--holdout" in args), start=1):
         checked = check_claim(claim, pack)
         if checked.rejected:
             outcome, detail = "rejected_by_code", checked.issues[0].message
@@ -66,8 +71,11 @@ def main(args: list[str]) -> int:
 
     sound = [r for r in results if r["sound"]]
     flawed = [r for r in results if not r["sound"]]
+    seconds = sorted(s.seconds for s in llm.stats) if llm else []
     summary = {
         "model": None if llm is None else model,
+        "set": "holdout" if "--holdout" in args else "development",
+        "median_seconds_per_ruling": round(seconds[len(seconds) // 2], 1) if seconds else None,
         "flawed_flagged": f"{sum(r['correct'] for r in flawed)}/{len(flawed)}",
         "flawed_fully_rejected": sum(
             r["outcome"] in ("rejected_by_code", "unsupported", "contradicted") for r in flawed),
@@ -78,7 +86,7 @@ def main(args: list[str]) -> int:
     if llm is not None:
         out = GOLDEN.parent / "results"
         out.mkdir(exist_ok=True)
-        name = f"referee_{model.replace(':', '-')}.json"
+        name = f"referee_{model.replace(':', '-')}_{summary['set']}.json"
         (out / name).write_text(json.dumps({"summary": summary, "cases": results}, indent=1))
     return 0
 

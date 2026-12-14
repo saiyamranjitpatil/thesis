@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import get_args
+from typing import Literal, get_args
+
+from pydantic import BaseModel
 
 from thesis.agents.analysts import prompt
 from thesis.agents.llm import OllamaClient
@@ -10,14 +12,40 @@ from thesis.evidence.pack import EvidencePack
 from thesis.evidence.verify import CheckedClaim
 from thesis.models import Label, Materiality, Ruling, Synthesis
 
+ImplicationVerdict = Literal["follows", "overstated", "does_not_follow"]
+SEVERITY: tuple[Label, ...] = ("supported", "partly_supported", "unsupported", "contradicted")
+# The worst label a claim may keep, given how well its conclusion follows.
+IMPLICATION_FLOOR: dict[ImplicationVerdict, Label] = {
+    "follows": "supported", "overstated": "partly_supported", "does_not_follow": "unsupported"}
+
+
+class Assessment(BaseModel):
+    """The model's two-step judgement, before code combines it."""
+
+    statement_check: str
+    statement_label: Label
+    implication_check: str
+    implication_verdict: ImplicationVerdict
+    materiality: Materiality
+
+    def ruling(self) -> Ruling:
+        floor = IMPLICATION_FLOOR[self.implication_verdict]
+        label = max(self.statement_label, floor, key=SEVERITY.index)
+        reason = f"{self.statement_check.strip()} {self.implication_check.strip()}".strip()
+        return Ruling(reason=reason, label=label, materiality=self.materiality)
+
+
 RULING_SCHEMA = {
     "type": "object",
     "properties": {
-        "reason": {"type": "string"},
-        "label": {"type": "string", "enum": list(get_args(Label))},
+        "statement_check": {"type": "string"},
+        "statement_label": {"type": "string", "enum": list(get_args(Label))},
+        "implication_check": {"type": "string"},
+        "implication_verdict": {"type": "string", "enum": list(get_args(ImplicationVerdict))},
         "materiality": {"type": "string", "enum": list(get_args(Materiality))},
     },
-    "required": ["reason", "label", "materiality"],
+    "required": ["statement_check", "statement_label", "implication_check",
+                 "implication_verdict", "materiality"],
 }
 
 
@@ -39,7 +67,7 @@ def claim_brief(checked: CheckedClaim, pack: EvidencePack) -> str:
 
 def rule(checked: CheckedClaim, pack: EvidencePack, llm: OllamaClient, name: str) -> Ruling:
     return llm.structured(name, shared_prompt(pack), claim_brief(checked, pack), RULING_SCHEMA,
-                          Ruling, max_tokens=350, temperature=0.0)
+                          Assessment, max_tokens=450, temperature=0.0).ruling()
 
 
 def synthesis_schema(ids: list[str]) -> dict:

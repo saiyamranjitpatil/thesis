@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THESIS design preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: an analyst's ledger. Thin rules, one reading column, evidence in the margin. */
+:root{
+  --graphite:#0E1013; --slate:#16191E; --rule:#282C33; --ivory:#ECE8E1; --stone:#9A9DA3;
+  --bull:#2FA58C; --bear:#C9773F; --ref:#8B85E0;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Instrument Sans",-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graphite);color:var(--ivory);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+a{color:var(--ivory);text-underline-offset:3px}
+button,input{font:inherit;color:inherit;background:none;border:0}
+:focus-visible{outline:2px solid var(--ref);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px 80px}
+.notice{border-bottom:1px solid var(--rule);background:var(--slate);color:var(--stone);font-size:13px;text-align:center;padding:8px 16px}
+.notice b{color:var(--ivory);font-weight:600}
+header{display:flex;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.mark{font:28px/1 var(--serif);letter-spacing:.02em}
+.search{margin-left:auto;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--stone);padding:4px 0}
+.search input{width:110px;font-family:var(--mono);text-transform:uppercase;outline:0}
+.search span{font-size:12px;color:var(--stone)}
+.company{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;padding:36px 0 24px}
+h1{font:400 56px/1 var(--serif);text-wrap:balance}
+.meta,.small{color:var(--stone);font-size:13px}
+.quote{display:flex;gap:36px;margin-left:auto}
+.quote div span,.stat span{display:block;color:var(--stone);font-size:12px}
+.quote div strong{font:500 22px var(--mono)}
+.verdict{display:grid;grid-template-columns:1.1fr 1fr 1.4fr;gap:40px;border-block:1px solid var(--rule);padding:28px 0}
+.verdict h2{font:400 38px/1.05 var(--serif);margin:4px 0 6px}
+.verdict .q{font:italic 400 23px/1.3 var(--serif)}
+.meter{display:grid;grid-template-columns:44px 1fr 40px;gap:12px;align-items:center;margin-top:12px;font-size:13px}
+.meter i{display:block;height:6px;background:var(--rule)}
+.meter i b{display:block;height:100%;border-radius:0 3px 3px 0}
+.meter em{font:normal 13px var(--mono);text-align:right}
+.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.stat strong{display:block;font:500 24px var(--mono);margin:2px 0 10px}
+.bars{display:flex;gap:2px;align-items:flex-end;height:64px;border-bottom:1px solid var(--rule)}
+.bars button{flex:1;height:100%;display:flex;align-items:flex-end;cursor:pointer}
+.bars i{display:block;width:100%;background:#565b64;border-radius:4px 4px 0 0}
+.bars button:last-child i,.bars button:hover i,.bars button:focus-visible i{background:var(--ivory)}
+.years{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--stone);margin-top:6px}
+nav{display:flex;gap:28px;border-bottom:1px solid var(--rule);overflow-x:auto}
+nav button{padding:18px 0 12px;color:var(--stone);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ivory);border-bottom-color:var(--ivory)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding-top:28px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+h3{font:400 30px var(--serif);display:flex;gap:10px;align-items:center}
+h3 i,.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.claim{border-top:1px solid var(--rule);padding:20px 0}
+.claim h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.why{color:var(--stone);margin-top:6px}
+.tag{font-size:11px;color:var(--stone);border:1px solid var(--rule);border-radius:3px;padding:1px 7px;white-space:nowrap}
+.cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.cite{font:12px var(--mono);border:1px solid var(--rule);border-radius:3px;padding:2px 8px;cursor:pointer}
+.cite:hover{border-color:var(--stone)}
+.cite[aria-pressed="true"]{background:var(--ivory);color:var(--graphite);border-color:var(--ivory)}
+.ruling{margin-top:14px;border-left:2px solid var(--ref);padding-left:12px;font-size:13px}
+.ruling b{color:var(--ref);font-weight:600}
+aside{position:sticky;top:20px;align-self:start;background:var(--slate);padding:22px;border-top:2px solid var(--ivory);max-height:calc(100vh - 40px);overflow:auto}
+aside .big{font:500 32px var(--mono);margin:10px 0}
+aside blockquote{font-size:14px;line-height:1.65;margin:14px 0}
+aside dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px;margin:14px 0}
+aside dt{color:var(--stone)} aside dd{font-family:var(--mono);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--stone);font-size:12px;text-align:left}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num{font-family:var(--mono);white-space:nowrap}
+.section{margin-bottom:36px}
+.section h3{margin-bottom:12px}
+ul{list-style:none} li{padding:9px 0;border-bottom:1px solid var(--rule)}
+.report{max-width:66ch;font-size:16px;line-height:1.7}
+.report h3{margin:28px 0 8px}
+footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:16px;color:var(--stone);font-size:12px}
+@media (max-width:1100px){.body{grid-template-columns:1fr}aside{position:static;max-height:none}.charts{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.wrap{padding:0 18px 60px}.verdict,.duel{grid-template-columns:1fr;gap:24px}.charts{grid-template-columns:1fr}.quote{margin-left:0}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="notice"><b>Design preview.</b> Financial figures and filing text are real. Claims, rulings and the verdict are samples written to show the layout.</div>
+<div class="wrap">
+<header>
+  <div class="mark">Thesis</div>
+  <form class="search" onsubmit="return false"><input id="ticker" value="NVDA" aria-label="Ticker"><span>Search works in the app</span></form>
+</header>
+<section class="company" id="company"></section>
+<section class="verdict" id="verdict"></section>
+<section class="charts" id="charts"></section>
+<nav id="tabs" role="tablist"></nav>
+<div class="body"><main id="main"></main><aside id="margin" aria-live="polite"></aside></div>
+<footer>Research tool only. Not financial advice. Balance describes which case is better supported by filings, not where the share price will go.</footer>
+</div>
+<script>
+const D = __DATA__;
+</script>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

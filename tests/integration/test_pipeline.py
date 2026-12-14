@@ -4,10 +4,11 @@ import pytest
 
 from tests.factories import COMPANY, payload, year
 from thesis.agents.llm import LLMError
+from thesis.agents.referee import Assessment
 from thesis.config import Settings
 from thesis.data.metrics import build_financials
 from thesis.evidence.pack import build_pack
-from thesis.models import Claim, FilingText, Passage, Ruling, Source, Synthesis, Thesis
+from thesis.models import Claim, FilingText, Passage, Source, Synthesis, Thesis
 from thesis.pipeline import Pipeline
 from thesis.store import Store
 
@@ -44,7 +45,9 @@ class Scripted:
         if label.startswith("repair"):
             return good if self.repair_works else bad
         if label.startswith("ruling"):
-            return Ruling(reason="Matches.", label="supported", materiality="high")
+            return Assessment(statement_check="Matches.", statement_label="supported",
+                              implication_check="Reasonable.", implication_verdict="follows",
+                              materiality="high")
         return Synthesis(key_question="Will it last?", assessment="Evidence is limited.")
 
 

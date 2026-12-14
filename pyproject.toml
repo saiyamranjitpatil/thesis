@@ -8,6 +8,8 @@ dependencies = [
     "httpx>=0.27",
     "lxml>=5",
     "pydantic>=2.7",
+    "streamlit>=1.50",
+    "yfinance>=0.2.60",
 ]
 
 [dependency-groups]
