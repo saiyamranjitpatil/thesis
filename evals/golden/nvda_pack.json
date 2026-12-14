@@ -1,0 +1,1945 @@
+{
+ "company": {
+  "ticker": "NVDA",
+  "cik": 1045810,
+  "name": "NVIDIA CORP",
+  "sic": "3674",
+  "industry": "Semiconductors & Related Devices",
+  "exchange": "Nasdaq",
+  "fiscal_year_end": "0131"
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "metric": "revenue",
+   "label": "Revenue",
+   "value": 26914000000.0,
+   "unit": "USD",
+   "period": "FY2022",
+   "end": "2022-01-30",
+   "start": "2021-02-01",
+   "sources": [
+    {
+     "accession": "0001045810-22-000036",
+     "form": "10-K",
+     "filed": "2022-03-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/0001045810-22-000036-index.html",
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F35",
+   "metric": "revenue",
+   "label": "Revenue",
+   "value": 26974000000.0,
+   "unit": "USD",
+   "period": "FY2023",
+   "end": "2023-01-29",
+   "start": "2022-01-31",
+   "sources": [
+    {
+     "accession": "0001045810-25-000023",
+     "form": "10-K",
+     "filed": "2025-02-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F71",
+   "metric": "revenue",
+   "label": "Revenue",
+   "value": 60922000000.0,
+   "unit": "USD",
+   "period": "FY2024",
+   "end": "2024-01-28",
+   "start": "2023-01-30",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F107",
+   "metric": "revenue",
+   "label": "Revenue",
+   "value": 130497000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F143",
+   "metric": "revenue",
+   "label": "Revenue",
+   "value": 215938000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F190",
+   "metric": "revenue_growth",
+   "label": "Revenue growth vs FY2023",
+   "value": 125.85452658115224,
+   "unit": "percent",
+   "period": "FY2024",
+   "end": "2024-01-28",
+   "start": "2023-01-30",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    },
+    {
+     "accession": "0001045810-25-000023",
+     "form": "10-K",
+     "filed": "2025-02-26",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/0001045810-25-000023-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "revenue / revenue[FY2023] - 1",
+   "inputs": [
+    "F71",
+    "F35"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F203",
+   "metric": "revenue_growth",
+   "label": "Revenue growth vs FY2024",
+   "value": 114.20340763599354,
+   "unit": "percent",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "revenue / revenue[FY2024] - 1",
+   "inputs": [
+    "F107",
+    "F71"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F216",
+   "metric": "revenue_growth",
+   "label": "Revenue growth vs FY2025",
+   "value": 65.47353579009479,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "revenue / revenue[FY2025] - 1",
+   "inputs": [
+    "F143",
+    "F107"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F96",
+   "metric": "gross_margin",
+   "label": "Gross margin",
+   "value": 72.71757329043695,
+   "unit": "percent",
+   "period": "FY2024",
+   "end": "2024-01-28",
+   "start": "2023-01-30",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "gross_profit / revenue",
+   "inputs": [
+    "F73",
+    "F71"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F132",
+   "metric": "gross_margin",
+   "label": "Gross margin",
+   "value": 74.98869705816992,
+   "unit": "percent",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "gross_profit / revenue",
+   "inputs": [
+    "F109",
+    "F107"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F167",
+   "metric": "gross_margin",
+   "label": "Gross margin",
+   "value": 71.06808435754708,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "gross_profit / revenue",
+   "inputs": [
+    "F145",
+    "F143"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F226",
+   "metric": "gross_margin_change",
+   "label": "Gross margin change vs FY2025 (points)",
+   "value": -3.92061270062284,
+   "unit": "points",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "gross_margin - gross_margin[FY2025]",
+   "inputs": [
+    "F167",
+    "F132"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F97",
+   "metric": "operating_margin",
+   "label": "Operating margin",
+   "value": 54.121663766783755,
+   "unit": "percent",
+   "period": "FY2024",
+   "end": "2024-01-28",
+   "start": "2023-01-30",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "operating_income / revenue",
+   "inputs": [
+    "F76",
+    "F71"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F133",
+   "metric": "operating_margin",
+   "label": "Operating margin",
+   "value": 62.417526839697466,
+   "unit": "percent",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "operating_income / revenue",
+   "inputs": [
+    "F112",
+    "F107"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F168",
+   "metric": "operating_margin",
+   "label": "Operating margin",
+   "value": 60.38168363141272,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "operating_income / revenue",
+   "inputs": [
+    "F148",
+    "F143"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F227",
+   "metric": "operating_margin_change",
+   "label": "Operating margin change vs FY2025 (points)",
+   "value": -2.0358432082847457,
+   "unit": "points",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "operating_margin - operating_margin[FY2025]",
+   "inputs": [
+    "F168",
+    "F133"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F78",
+   "metric": "net_income",
+   "label": "Net income",
+   "value": 29760000000.0,
+   "unit": "USD",
+   "period": "FY2024",
+   "end": "2024-01-28",
+   "start": "2023-01-30",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F114",
+   "metric": "net_income",
+   "label": "Net income",
+   "value": 72880000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F150",
+   "metric": "net_income",
+   "label": "Net income",
+   "value": 120067000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F206",
+   "metric": "net_income_growth",
+   "label": "Net income growth vs FY2024",
+   "value": 144.89247311827955,
+   "unit": "percent",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "net_income / net_income[FY2024] - 1",
+   "inputs": [
+    "F114",
+    "F78"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F219",
+   "metric": "net_income_growth",
+   "label": "Net income growth vs FY2025",
+   "value": 64.74615806805708,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "net_income / net_income[FY2025] - 1",
+   "inputs": [
+    "F150",
+    "F114"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F169",
+   "metric": "net_margin",
+   "label": "Net margin",
+   "value": 55.60253406070261,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "net_income / revenue",
+   "inputs": [
+    "F150",
+    "F143"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F115",
+   "metric": "eps_diluted",
+   "label": "Diluted EPS",
+   "value": 2.94,
+   "unit": "USD/share",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "EarningsPerShareDiluted"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F151",
+   "metric": "eps_diluted",
+   "label": "Diluted EPS",
+   "value": 4.9,
+   "unit": "USD/share",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "EarningsPerShareDiluted"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F117",
+   "metric": "operating_cash_flow",
+   "label": "Operating cash flow",
+   "value": 64089000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetCashProvidedByUsedInOperatingActivities"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F153",
+   "metric": "operating_cash_flow",
+   "label": "Operating cash flow",
+   "value": 102718000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetCashProvidedByUsedInOperatingActivities"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F118",
+   "metric": "capex",
+   "label": "Capital expenditure",
+   "value": 3236000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F154",
+   "metric": "capex",
+   "label": "Capital expenditure",
+   "value": 6042000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F221",
+   "metric": "capex_growth",
+   "label": "Capital expenditure growth vs FY2025",
+   "value": 86.71199011124845,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "capex / capex[FY2025] - 1",
+   "inputs": [
+    "F154",
+    "F118"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F100",
+   "metric": "free_cash_flow",
+   "label": "Free cash flow",
+   "value": 27021000000.0,
+   "unit": "USD",
+   "period": "FY2024",
+   "end": "2024-01-28",
+   "start": "2023-01-30",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "operating_cash_flow - capex",
+   "inputs": [
+    "F81",
+    "F82"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F136",
+   "metric": "free_cash_flow",
+   "label": "Free cash flow",
+   "value": 60853000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "operating_cash_flow - capex",
+   "inputs": [
+    "F117",
+    "F118"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F171",
+   "metric": "free_cash_flow",
+   "label": "Free cash flow",
+   "value": 96676000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "operating_cash_flow - capex",
+   "inputs": [
+    "F153",
+    "F154"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F138",
+   "metric": "cash_conversion",
+   "label": "Free cash flow / net income",
+   "value": 0.8349753018660813,
+   "unit": "ratio",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": "2024-01-29",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "free_cash_flow / net_income",
+   "inputs": [
+    "F136",
+    "F114"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F173",
+   "metric": "cash_conversion",
+   "label": "Free cash flow / net income",
+   "value": 0.8051837723937468,
+   "unit": "ratio",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "free_cash_flow / net_income",
+   "inputs": [
+    "F171",
+    "F150"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F170",
+   "metric": "rd_intensity",
+   "label": "R&D as share of revenue",
+   "value": 8.56588465207606,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "rd_expense / revenue",
+   "inputs": [
+    "F146",
+    "F143"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F124",
+   "metric": "inventory",
+   "label": "Inventory",
+   "value": 10080000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "InventoryNet"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F160",
+   "metric": "inventory",
+   "label": "Inventory",
+   "value": 21403000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "InventoryNet"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F222",
+   "metric": "inventory_growth",
+   "label": "Inventory growth vs FY2025",
+   "value": 112.33134920634922,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "InventoryNet"
+    },
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "InventoryNet"
+    }
+   ],
+   "formula": "inventory / inventory[FY2025] - 1",
+   "inputs": [
+    "F160",
+    "F124"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F123",
+   "metric": "receivables",
+   "label": "Accounts receivable",
+   "value": 23065000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "AccountsReceivableNetCurrent"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F159",
+   "metric": "receivables",
+   "label": "Accounts receivable",
+   "value": 38466000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "AccountsReceivableNetCurrent"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F223",
+   "metric": "receivables_growth",
+   "label": "Receivables growth vs FY2025",
+   "value": 66.77216561890309,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "AccountsReceivableNetCurrent"
+    },
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "AccountsReceivableNetCurrent"
+    }
+   ],
+   "formula": "receivables / receivables[FY2025] - 1",
+   "inputs": [
+    "F159",
+    "F123"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F155",
+   "metric": "buybacks",
+   "label": "Share repurchases",
+   "value": 40086000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsForRepurchaseOfCommonStock"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F156",
+   "metric": "dividends",
+   "label": "Dividends paid",
+   "value": 974000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "PaymentsOfDividends"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F224",
+   "metric": "diluted_shares_growth",
+   "label": "Diluted share count change vs FY2025",
+   "value": -1.169166263505883,
+   "unit": "percent",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding"
+    }
+   ],
+   "formula": "diluted_shares / diluted_shares[FY2025] - 1",
+   "inputs": [
+    "F152",
+    "F116"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F149",
+   "metric": "interest_expense",
+   "label": "Interest expense",
+   "value": 259000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": "2025-01-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "InterestExpenseNonoperating"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F177",
+   "metric": "current_ratio",
+   "label": "Current ratio",
+   "value": 3.905263812455306,
+   "unit": "ratio",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "LiabilitiesCurrent"
+    }
+   ],
+   "formula": "current_assets / current_liabilities",
+   "inputs": [
+    "F161",
+    "F163"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F176",
+   "metric": "debt_to_equity",
+   "label": "Debt / equity",
+   "value": 0.05383583503398117,
+   "unit": "ratio",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "StockholdersEquity"
+    }
+   ],
+   "formula": "total_debt / equity",
+   "inputs": [
+    "F174",
+    "F166"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F139",
+   "metric": "total_debt",
+   "label": "Total debt",
+   "value": 8463000000.0,
+   "unit": "USD",
+   "period": "FY2025",
+   "end": "2025-01-26",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000021",
+     "form": "10-K",
+     "filed": "2026-02-25",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html",
+     "concept": "LongTermDebtNoncurrent"
+    }
+   ],
+   "formula": "debt_current + debt_noncurrent",
+   "inputs": [
+    "F128",
+    "F130"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F174",
+   "metric": "total_debt",
+   "label": "Total debt",
+   "value": 8468000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "LongTermDebtNoncurrent"
+    }
+   ],
+   "formula": "debt_current + debt_noncurrent",
+   "inputs": [
+    "F164",
+    "F165"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F175",
+   "metric": "net_cash",
+   "label": "Net cash (debt)",
+   "value": 41202000000.0,
+   "unit": "USD",
+   "period": "FY2026",
+   "end": "2026-01-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "LongTermDebtNoncurrent"
+    }
+   ],
+   "formula": "cash + current securities - total_debt",
+   "inputs": [
+    "F157",
+    "F158",
+    "F174"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F230",
+   "metric": "revenue",
+   "label": "Revenue",
+   "value": 115844000000.0,
+   "unit": "USD",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F259",
+   "metric": "revenue_growth",
+   "label": "Revenue growth vs Q3 FY2026",
+   "value": 103.2136968038452,
+   "unit": "percent",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "revenue / revenue[Q3 FY2026] - 1",
+   "inputs": [
+    "F230",
+    "F229"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F255",
+   "metric": "gross_margin",
+   "label": "Gross margin",
+   "value": 74.8213114188046,
+   "unit": "percent",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "gross_profit / revenue",
+   "inputs": [
+    "F234",
+    "F230"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F265",
+   "metric": "gross_margin_change",
+   "label": "Gross margin change vs Q3 FY2026 (points)",
+   "value": 1.4097407069497052,
+   "unit": "points",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "gross_margin - gross_margin[Q3 FY2026]",
+   "inputs": [
+    "F255",
+    "F251"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F256",
+   "metric": "operating_margin",
+   "label": "Operating margin",
+   "value": 66.91757881288629,
+   "unit": "percent",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "operating_income / revenue",
+   "inputs": [
+    "F240",
+    "F230"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F266",
+   "metric": "operating_margin_change",
+   "label": "Operating margin change vs Q3 FY2026 (points)",
+   "value": 3.7487895626319343,
+   "unit": "points",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "operating_margin - operating_margin[Q3 FY2026]",
+   "inputs": [
+    "F256",
+    "F252"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F244",
+   "metric": "net_income",
+   "label": "Net income",
+   "value": 65287000000.0,
+   "unit": "USD",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F262",
+   "metric": "net_income_growth",
+   "label": "Net income growth vs Q3 FY2026",
+   "value": 104.59730492008777,
+   "unit": "percent",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "NetIncomeLoss"
+    }
+   ],
+   "formula": "net_income / net_income[Q3 FY2026] - 1",
+   "inputs": [
+    "F244",
+    "F243"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F246",
+   "metric": "eps_diluted",
+   "label": "Diluted EPS",
+   "value": 2.7,
+   "unit": "USD/share",
+   "period": "Q3 FY2027",
+   "end": "2026-10-25",
+   "start": "2026-07-27",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "EarningsPerShareDiluted"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F310",
+   "metric": "revenue_growth",
+   "label": "Revenue growth vs 9M FY2026",
+   "value": 98.68683656832036,
+   "unit": "percent",
+   "period": "9M FY2027",
+   "end": "2026-10-25",
+   "start": "2026-01-26",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "Revenues"
+    }
+   ],
+   "formula": "revenue / revenue[9M FY2026] - 1",
+   "inputs": [
+    "F269",
+    "F268"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F289",
+   "metric": "operating_cash_flow",
+   "label": "Operating cash flow",
+   "value": 122675000000.0,
+   "unit": "USD",
+   "period": "9M FY2027",
+   "end": "2026-10-25",
+   "start": "2026-01-26",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "NetCashProvidedByUsedInOperatingActivities"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F307",
+   "metric": "free_cash_flow",
+   "label": "Free cash flow",
+   "value": 113819000000.0,
+   "unit": "USD",
+   "period": "9M FY2027",
+   "end": "2026-10-25",
+   "start": "2026-01-26",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "operating_cash_flow - capex",
+   "inputs": [
+    "F289",
+    "F291"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F315",
+   "metric": "capex_growth",
+   "label": "Capital expenditure growth vs 9M FY2026",
+   "value": 86.12862547288778,
+   "unit": "percent",
+   "period": "9M FY2027",
+   "end": "2026-10-25",
+   "start": "2026-01-26",
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "PaymentsToAcquireProductiveAssets"
+    }
+   ],
+   "formula": "capex / capex[9M FY2026] - 1",
+   "inputs": [
+    "F291",
+    "F290"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F321",
+   "metric": "cash",
+   "label": "Cash and equivalents",
+   "value": 29089000000.0,
+   "unit": "USD",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "CashAndCashEquivalentsAtCarryingValue"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F322",
+   "metric": "short_term_investments",
+   "label": "Current marketable securities",
+   "value": 24423000000.0,
+   "unit": "USD",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "DebtSecuritiesCurrent"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F324",
+   "metric": "inventory",
+   "label": "Inventory",
+   "value": 39724000000.0,
+   "unit": "USD",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "InventoryNet"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F323",
+   "metric": "receivables",
+   "label": "Accounts receivable",
+   "value": 81033000000.0,
+   "unit": "USD",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "AccountsReceivableNetCurrent"
+    }
+   ],
+   "formula": "",
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "F331",
+   "metric": "total_debt",
+   "label": "Total debt",
+   "value": 32371000000.0,
+   "unit": "USD",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "LongTermDebtNoncurrent"
+    }
+   ],
+   "formula": "debt_current + debt_noncurrent",
+   "inputs": [
+    "F328",
+    "F329"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F332",
+   "metric": "net_cash",
+   "label": "Net cash (debt)",
+   "value": 21141000000.0,
+   "unit": "USD",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "LongTermDebtNoncurrent"
+    }
+   ],
+   "formula": "cash + current securities - total_debt",
+   "inputs": [
+    "F321",
+    "F322",
+    "F331"
+   ],
+   "note": ""
+  },
+  {
+   "id": "F334",
+   "metric": "current_ratio",
+   "label": "Current ratio",
+   "value": 4.0836997111900075,
+   "unit": "ratio",
+   "period": "at 2026-10-25",
+   "end": "2026-10-25",
+   "start": null,
+   "sources": [
+    {
+     "accession": "0001045810-26-000101",
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+     "concept": "LiabilitiesCurrent"
+    }
+   ],
+   "formula": "current_assets / current_liabilities",
+   "inputs": [
+    "F325",
+    "F327"
+   ],
+   "note": ""
+  }
+ ],
+ "passages": [
+  {
+   "id": "P1",
+   "text": "In September 2026, NVIDIA’s Board of Directors approved an increase of $150 billion to the company’s share repurchase authorization, without expiration. During the third quarter of fiscal 2027, NVIDIA returned $28.1 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the third quarter, the company had approximately $227.3 billion remaining under its share repurchase authorization. NVIDIA will pay its next quarterly cash dividend of $0.25 per share on December 23, 2026, to all shareholders of record on December 2, 2026. Q3 Fiscal 2027 Summary Outlook NVIDIA’s outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: •Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. •GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%. •GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively.",
+   "section": "Earnings release",
+   "kind": "guidance",
+   "source": {
+    "accession": "0001045810-26-000088",
+    "form": "8-K",
+    "filed": "2026-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+    "concept": "q3fy27pr.htm"
+   },
+   "topic": "Outlook"
+  },
+  {
+   "id": "P2",
+   "text": "Situations that may result in excess or obsolete inventory or excess product purchase commitments include changes in business and economic conditions, changes in market conditions, sudden and significant decreases in demand for our products, including potential cancellation or deferral of customer purchase orders, inventory obsolescence because of changing technology and customer requirements, new product introductions resulting in less demand for existing products or inconsistent spikes in demand, failure to estimate customer demand properly, ordering in advance of historical lead-times, government regulations and the impact of changes in future demand, or increase in demand for competitive products, including competitive actions.",
+   "section": "10-K · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000021",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "concept": "nvda-20260125.htm"
+   },
+   "topic": "Demand and growth"
+  },
+  {
+   "id": "P3",
+   "text": "Data Center revenue was $107.6 billion, up 110% from a year ago and up 21% sequentially. Our Hyperscale and AI Clouds, Industrial, & Enterprise revenue by market platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs, and the continued growth of Blackwell Ultra. Data Center Hopper products revenue to China during the quarter were $2.4 billion. Edge Computing revenue was $8.2 billion, up 42% from a year ago and up 14% sequentially. Strong Blackwell workstation sales and edge compute for Physical AI applications drove the increases, while higher memory and system prices continue to affect consumer PC demand. Gross margin increased from a year ago on improved mix from Blackwell Ultra. Gross margin decreased slightly sequentially, reflecting the initial Rubin ramp. Operating expenses were up 57% from a year ago and up 9% sequentially. These increases were driven by higher compute infrastructure and employee compensation and benefits costs.",
+   "section": "10-Q · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Margins"
+  },
+  {
+   "id": "P4",
+   "text": "The rule also strengthens and creates new due diligence requirements, including the need to obtain sufficient information from foreign data centers about their customer diligence checks for direct or indirect ownership or control by persons in specified restricted jurisdictions. These requirements restrict covered sales and deployments of our products and impose additional compliance obligations. Restrictions on access to our products may accelerate adoption of competing technologies and permanently reduce our market share, even if restrictions are later eased. These and future changes to export controls or their implementation may make certain markets commercially inaccessible and materially adversely affect our competitive position, revenue, profitability and growth.",
+   "section": "10-Q · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Competition"
+  },
+  {
+   "id": "P5",
+   "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, frontier labs, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, neoclouds, frontier labs, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers, and this trend may continue. Direct Customers – For the third quarter of fiscal year 2027, three direct customers represented 14%, 11%, and 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For the first nine months of fiscal year 2027, four direct customers represented 13%, 12%, 12%, and 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
+   "section": "10-Q · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Concentration"
+  },
+  {
+   "id": "P6",
+   "text": "Extending our technology and platform leadership in AI. We provide a complete, end-to-end accelerated computing platform for AI, addressing both training and inferencing. This includes full-stack data center-scale compute and networking solutions across processing units, interconnects, systems, and software. Our compute solutions include all three major processing units in AI servers – GPUs, CPUs, and DPUs. GPUs are uniquely suited to AI, and we will continue to add AI-specific features to our GPU architecture to further extend our leadership position.",
+   "section": "10-K · Business",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000021",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "concept": "nvda-20260125.htm"
+   },
+   "topic": "Advantages"
+  },
+  {
+   "id": "P7",
+   "text": "managing supply and demand, revenue volatility, quality issues, increased inventory provisions, decreases in product yields, higher material costs, and increased warranty costs. We have significantly increased our supply and capacity commitments to $390 billion and had $8 billion of prepaid assets with certain suppliers as of October 25, 2026, to meet future demand. Refer to Note 10 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q. Customers may defer purchasing new and existing architectures due to constraints on the availability of data center infrastructure, and limited capital to fund purchases. These factors could adversely affect the timing of our revenue and result in increased supply chain expenses.",
+   "section": "10-Q · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Supply and inventory"
+  },
+  {
+   "id": "P8",
+   "text": "Refer to Part II, Item 1A, “Risk Factors—Our business exposes us to the burdens and risks associated with litigation, as well as government and regulatory inquiries, investigations, proceedings and actions, any of which could divert management’s time and attention and adversely affect our business, financial condition, reputation and stock price.” and “—Our continued success depends significantly on the talents and efforts of our employees, executives and senior leadership team. If we are unable to continue to attract, retain and motivate these individuals, our business may be harmed” as well as to Note 10 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for a discussion of significant developments in our legal proceedings since January 25, 2026. Export Control Compliance",
+   "section": "10-Q · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Regulation and legal"
+  },
+  {
+   "id": "P9",
+   "text": "Our primary sources of liquidity include cash, cash equivalents, marketable debt and equity securities, and cash generated by our operations. As of October 25, 2026, we had $53.5 billion in cash, cash equivalents, and marketable debt securities as well as $44.2 billion of marketable equity securities. We believe that we have sufficient liquidity to meet our operating requirements for at least the next twelve months and for the foreseeable future, including our future obligations. We continuously evaluate our liquidity and capital resources, including our access to external capital, to ensure we can finance future capital requirements and commitments. Our marketable securities as of October 25, 2026, consisted primarily of publicly held equity securities and debt securities issued by the U.S. government and its agencies. These marketable securities are primarily denominated in U.S. dollars. Refer to Note 5 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for additional information.",
+   "section": "10-Q · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Capital and liquidity"
+  },
+  {
+   "id": "P10",
+   "text": "Accounts receivable was $81.0 billion with 64 days sales outstanding (DSO), up from 60 days sequentially, driven by shipment linearity from our Rubin launch and extended payment terms on large, multi-quarter agreements with certain investment-grade customers. Inventory was $39.7 billion, up from $31.6 billion sequentially, to support our Rubin product ramp. Cash flow from operating activities was $48.3 billion, up from $23.8 billion a year ago and up from $24.1 billion a quarter ago. The year-on-year increases reflect growth in revenue, while the sequential increase was also impacted by the timing of federal cash tax payments. We repaid $1.0 billion of senior notes in the third quarter. Outlook Outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: •Revenue is expected to be $130.0 billion, plus or minus 3%. We are not assuming any Data Center compute revenue from China in our outlook. •GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.",
+   "section": "Earnings release",
+   "kind": "guidance",
+   "source": {
+    "accession": "0001045810-26-000088",
+    "form": "8-K",
+    "filed": "2026-11-17",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+    "concept": "q3fy27cfocommentary.htm"
+   },
+   "topic": "Outlook"
+  },
+  {
+   "id": "P11",
+   "text": "Geopolitical tensions, trade restrictions and government policies favoring domestic suppliers may further limit our access to international markets and accelerate customers’ adoption of competing products. Conflicting requirements across jurisdictions may further require us to change our products, restructure operations or withdraw from certain markets. Restrictions on cross-border transfers of technology, capital and personnel may disrupt our research and development, manufacturing and customer support. Relocating these activities or establishing alternative capabilities may involve substantial costs and delays, and we may be unable to replace lost capacity, expertise or customer relationships. These developments may permanently impair our competitive position, even if the underlying restrictions are later eased. Product, system security, and data protection incidents or breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue, increase our expenses, and significantly harm our business and reputation.",
+   "section": "10-Q · Risk factors",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Demand and growth"
+  },
+  {
+   "id": "P12",
+   "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively. Operating Expenses",
+   "section": "10-K · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000021",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "concept": "nvda-20260125.htm"
+   },
+   "topic": "Margins"
+  },
+  {
+   "id": "P13",
+   "text": "Our competitive position has been harmed, and our competitive position and future results will be further harmed, over the long term, if customers purchase product from competitors, if customers develop their own internal solution, if we are unable to provide contractual warranty or other extended service obligations, if the USG does not grant licenses in a timely manner or denies licenses to significant customers or if we incur significant transition costs. The licensing process may not be resolved before significant business opportunities evaporate. Even if the USG grants any requested licenses, the licenses have already and may in the future be temporary, impose burdensome conditions regarding the installation, maintenance, and use of such products, or include financial or economic requirements that we or our customers or end users cannot or choose not to fulfill. The licensing requirements have already and may in the future benefit certain of our competitors, as the licensing process will make our pre-sale and post-sale technical support efforts more cumbersome and less certain and encourage customers to pursue alternatives to our products.",
+   "section": "10-Q · Risk factors",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000101",
+    "form": "10-Q",
+    "filed": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "concept": "nvda-20261025.htm"
+   },
+   "topic": "Competition"
+  },
+  {
+   "id": "P14",
+   "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, Neocloud builders, AI model makers, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue. Direct Customers – For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
+   "section": "10-K · Management discussion",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000021",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "concept": "nvda-20260125.htm"
+   },
+   "topic": "Concentration"
+  },
+  {
+   "id": "P15",
+   "text": "We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us, and our revenue could be adversely affected if we lose or are prevented from selling to any of these customers.",
+   "section": "10-K · Risk factors",
+   "kind": "filing",
+   "source": {
+    "accession": "0001045810-26-000021",
+    "form": "10-K",
+    "filed": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "concept": "nvda-20260125.htm"
+   },
+   "topic": "Concentration"
+  }
+ ],
+ "documents": [
+  {
+   "accession": "0001045810-26-000021",
+   "form": "10-K",
+   "filed": "2026-02-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "concept": "nvda-20260125.htm"
+  },
+  {
+   "accession": "0001045810-26-000101",
+   "form": "10-Q",
+   "filed": "2026-12-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "concept": "nvda-20261025.htm"
+  },
+  {
+   "accession": "0001045810-26-000088",
+   "form": "8-K",
+   "filed": "2026-11-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+   "concept": "q3fy27pr.htm"
+  },
+  {
+   "accession": "0001045810-26-000088",
+   "form": "8-K",
+   "filed": "2026-11-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+   "concept": "q3fy27cfocommentary.htm"
+  }
+ ],
+ "missing": [],
+ "warnings": [
+  "A stock split was detected. Per-share values filed before 2024-08-28 are omitted so bases are not mixed."
+ ]
+}
