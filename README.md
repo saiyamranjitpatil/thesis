@@ -115,3 +115,7 @@ tests/               Automated tests
 ## Credits
 
 Financial data comes from [SEC EDGAR](https://www.sec.gov/edgar). The interface uses the Geist typefaces under the [SIL Open Font License](static/fonts/OFL.txt). THESIS is not affiliated with or endorsed by the SEC.
+
+## Licence
+
+Released under the [MIT License](LICENSE). The Geist typefaces keep their own licence.
