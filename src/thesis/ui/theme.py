@@ -1,4 +1,4 @@
-"""Page-level styling. Tokens here must match debate.css."""
+"""Page-level styling. Tokens here must match web/base.css."""
 
 import streamlit as st
 
@@ -19,11 +19,10 @@ PAGE_CSS = """
   max-width: 1240px; padding: 20px clamp(16px, 3vw, 40px) 72px;
 }
 [data-testid="stVerticalBlock"] { gap: 0; }
-.wordmark { font: 600 15px/40px Geist, system-ui, sans-serif; letter-spacing: .01em; }
-.st-key-topbar [role="combobox"] { font: 400 13px "Geist Mono", monospace; }
-.st-key-topbar [data-testid="stSelectbox"] [role="group"] {
-  background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); border-radius: 12px;
-}
+.st-key-topbar button, .st-key-topbar button p { font-size: 15px; color: #F4F5F2; }
+.st-key-home button p { font-weight: 600; letter-spacing: .01em; }
+.st-key-topbar button:hover p { text-decoration: underline; text-underline-offset: 5px; }
+[data-testid="stElementContainer"][data-stale="true"] { opacity: 1; }
 </style>
 """
 

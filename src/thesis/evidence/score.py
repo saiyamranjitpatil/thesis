@@ -14,7 +14,7 @@ from thesis.models import Label, Ruling
 CLAIMS_PER_SIDE = 4
 LABEL_WEIGHT: dict[Label, float] = {
     "supported": 1.0, "partly_supported": 0.5, "unsupported": 0.0, "contradicted": 0.0}
-MATERIALITY_WEIGHT = {"high": 1.0, "medium": 0.7, "low": 0.4}
+MATERIALITY_WEIGHT = {"high": 1.0, "medium": 0.6, "low": 0.2}
 PASSAGE_ONLY_WEIGHT = 0.75  # no reported figure behind the claim
 MIXED_BAND = 0.15
 

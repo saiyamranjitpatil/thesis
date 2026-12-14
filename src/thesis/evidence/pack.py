@@ -5,9 +5,10 @@ from __future__ import annotations
 from pydantic import BaseModel, Field
 
 from thesis.evidence.search import PassageIndex
-from thesis.models import Company, Fact, FilingText, Financials, Passage, Source
+from thesis.models import Company, Fact, FilingText, Financials, Passage, Scale, Source
 
 PASSAGE_BUDGET_CHARS = 13_500  # about 3,400 tokens
+MAX_FILING_LAG_DAYS = 100
 
 # (topic, search terms) in priority order; chosen to feed both sides of the argument.
 TOPICS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -57,6 +58,7 @@ class EvidencePack(BaseModel):
     documents: list[Source] = Field(default_factory=list)
     missing: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    scales: dict[str, Scale] = Field(default_factory=dict)  # fact id -> size next to the company
 
     def fact(self, ref: str) -> Fact | None:
         return next((f for f in self.facts if f.id == ref), None)
@@ -68,12 +70,28 @@ class EvidencePack(BaseModel):
     def ids(self) -> list[str]:
         return [f.id for f in self.facts] + [p.id for p in self.passages]
 
+    def covers(self, p: Passage) -> str:
+        """The reporting period a passage describes ("FY2026", "Q3 FY2027"), or "" if unsure."""
+        wanted = "FY" if p.source.form.startswith("10-K") else "Q"
+        ended = [f for f in self.facts if f.end <= p.source.filed
+                 and f.period.startswith(("FY", "Q"))]
+        if not ended:
+            return ""
+        latest = max(ended, key=lambda f: f.end)
+        # a much older period means the figures for this filing are not available yet
+        if (p.source.filed - latest.end).days > MAX_FILING_LAG_DAYS:
+            return ""
+        if wanted == "FY" and not latest.period.startswith("FY"):
+            return ""
+        return latest.period
+
     def fact_line(self, f: Fact) -> str:
         return f"{f.id} | {f.label} | {f.period} | {f.display}"
 
     def passage_block(self, p: Passage) -> str:
         tag = "MANAGEMENT GUIDANCE" if p.kind == "guidance" else p.section
-        return f"{p.id} [{tag}, filed {p.source.filed}]\n{p.text}"
+        period = f", covers {covers}" if (covers := self.covers(p)) else ""
+        return f"{p.id} [{tag}{period}, filed {p.source.filed}]\n{p.text}"
 
     def render(self, refs: list[str] | None = None) -> str:
         """The evidence as prompt text, optionally limited to some references."""

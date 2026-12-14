@@ -1,40 +1,3 @@
-// Report text comes from models and filings, so it is only ever added with textContent.
-const NS = "http://www.w3.org/2000/svg";
-
-function el(tag, cls, ...kids) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  node.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== ""));
-  return node;
-}
-function svg(tag, attrs, ...kids) {
-  const node = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  node.append(...kids);
-  return node;
-}
-function link(url, text) {
-  if (!url) return document.createTextNode(text);
-  const a = el("a", "", text);
-  a.href = url; a.target = "_blank"; a.rel = "noreferrer";
-  return a;
-}
-const count = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
-
-// Every rating has its own shape, so none depends on colour.
-function shape(status) {
-  const ring = { cx: 7, cy: 7, r: 5.5, fill: "none", stroke: "currentColor", "stroke-width": 1.5 };
-  const parts = {
-    supported: [svg("circle", { cx: 7, cy: 7, r: 6, fill: "currentColor" })],
-    partly_supported: [svg("circle", ring), svg("path", { d: "M7 1.5a5.5 5.5 0 0 0 0 11z", fill: "currentColor" })],
-    unsupported: [svg("circle", ring)],
-    contradicted: [svg("path", { d: "M2.5 2.5l9 9m0-9l-9 9", stroke: "currentColor", "stroke-width": 1.75 })],
-    failed_checks: [svg("rect", { x: 2, y: 2, width: 10, height: 10, fill: "none", stroke: "currentColor", "stroke-width": 1.5 })],
-    not_audited: [svg("path", { d: "M2 7h10", stroke: "currentColor", "stroke-width": 1.75 })],
-  }[status];
-  return svg("svg", { class: `s ${status}`, viewBox: "0 0 14 14", "aria-hidden": "true" }, ...parts);
-}
-
 function company(v) {
   const c = v.company;
   return el("header", "company",
@@ -47,19 +10,23 @@ function company(v) {
 }
 
 function trace(t) {
-  const node = (name, did) => el("div", "node", el("div", "name", name), el("div", "did", did));
+  // while a run is live, `step` says how far along it is
+  const node = (name, did, at) => {
+    const state = t.step === undefined || t.step > at ? "" : t.step === at && t.running ? " now" : " todo";
+    return el("div", `node${state}`, el("div", "name", name), el("div", "did", state === " todo" ? "Waiting" : did));
+  };
   const fork = (d) => svg("svg", { class: "fork", viewBox: "0 0 40 72", preserveAspectRatio: "none", "aria-hidden": "true" },
     ...d.map((x) => svg("path", { d: x })));
   const root = el("section", "trace",
-    node("Evidence", `${t.facts} figures, ${count(t.passages, "passage")}`),
+    node("Evidence", t.facts ? `${t.facts} figures, ${count(t.passages, "passage")}` : "Reading", 0),
     fork(["M0 36H20V17H40", "M20 36V55H40"]),
-    el("div", "pair", node("Bear", count(t.bear, "claim")), node("Bull", count(t.bull, "claim"))),
+    el("div", "pair", node("Bear", t.bear ? count(t.bear, "claim") : "Writing", 2), node("Bull", t.bull ? count(t.bull, "claim") : "Writing", 1)),
     fork(["M0 17H20V36H40", "M0 55H20V36"]),
-    node("Code checks", `${t.passed} of ${t.total} passed`),
+    node("Code checks", t.total ? `${t.passed} of ${t.total} passed` : "Checking", 3),
     el("div", "wire"),
-    node("Referee", `${t.audited} judged blind`),
+    node("Referee", `${t.audited} judged blind`, 4),
     el("div", "wire"),
-    node("Verdict", "Calculated"));
+    node("Verdict", t.step === 5 ? "Writing" : "Calculated", 5));
   root.setAttribute("aria-label", "How this report was made");
   return root;
 }
@@ -120,7 +87,9 @@ function ruling(c) {
     box("Failed a code check", c.failures),
     box("Found by code", c.notes),
     part(c.reason && !failed ? "Referee's explanation" : "What this means", failed || !c.reason ? c.meaning : c.reason, "lead"),
-    part("Importance to the company", c.materiality && sentence(c.materiality)),
+    c.materiality ? [el("h4", "", "Importance to the company"),
+      el("p", "", sentence(c.materiality) + (c.scale.length ? "" : ", in the Referee's opinion")),
+      c.scale.map((x) => el("p", "soft", x))] : null,
   ];
 }
 function argument(c) {
@@ -136,7 +105,7 @@ function evidence(c) {
     c.facts.map((f) => el("div", "fact", el("span", "", f.label), el("span", "num", f.value),
       el("span", "meta", `${f.period}, `, link(f.url, f.calculated ? `calculated from ${f.form}` : f.form), f.note ? `. ${f.note}` : ""))),
     c.passages.map((p) => {
-      const d = el("details", "passage", el("summary", "", `${p.section}, ${p.filed}`),
+      const d = el("details", "passage", el("summary", "", `${p.section}, ${p.covers ? `about ${p.covers}` : p.filed}`),
         el("blockquote", "", p.before, p.quote ? el("mark", "", p.quote) : null, p.after),
         link(p.url, "Open the filing on sec.gov"));
       d.open = Boolean(p.quote);
@@ -178,7 +147,7 @@ function openSheet(c, root, opener) {
   close.type = "button"; close.setAttribute("aria-label", "Close");
   close.onclick = () => sheet.close();
   sheet.onclick = (e) => { if (e.target === sheet) sheet.close(); };
-  sheet.onclose = () => { sheet.remove(); opener.focus(); };
+  sheet.onclose = () => { sheet.remove(); (root.querySelector(`[data-focus="${c.ref}"]`) || opener).focus(); };
   sheet.append(el("div", "top", el("div", "bar", el("span", "label", NAMES[c.side]), close), el("h3", "", c.title),
     el("div", "rating", shape(c.status), c.status === "partly_supported" ? "Partly supported" : c.word), tabs), panel);
   pick(0);
@@ -189,21 +158,68 @@ function openSheet(c, root, opener) {
 
 const NAMES = { bear: "Bear", bull: "Bull" };
 
+let seen = { run: "", status: {} }; // so a rating only animates when it lands
+const LIVE_WORDS = { waiting: "", judging: "Judging" };
+
+function live(v, act) {
+  const on = v.mode === "live";
+  const ticks = el("div", "ticks");
+  const N = 80;
+  for (let i = 0; i <= N; i += 1) ticks.append(el("i", i / N <= v.fraction ? "on" : ""));
+  const b = el("button", on ? "quiet" : "primary", on ? (v.stopping ? "Stopping" : "Stop") : "Continue this run");
+  b.type = "button"; b.disabled = v.stopping; b.dataset.focus = "act";
+  b.onclick = () => { b.disabled = true; act(on ? "stop" : "resume"); };
+  const clock = el("span", "mono clock");
+  if (on) clock.dataset.started = v.started;
+  const bar = el("div", "progress", ticks, el("div", "scale", clock, on ? el("span", "", "Usually 10 to 20 minutes. You can leave this page.") : ""));
+  bar.setAttribute("role", "progressbar");
+  bar.setAttribute("aria-label", "Research progress");
+  bar.setAttribute("aria-valuenow", Math.round(v.fraction * 100));
+  return el("section", "verdict glass",
+    el("div", "livebar", el("div", "", el("h2", "", v.headline), el("p", "sub", v.detail)), b), on ? bar : null);
+}
+
+function tick(root) {
+  const c = root.querySelector(".clock[data-started]");
+  if (!c) return;
+  const s = Math.max(0, Math.floor(Date.now() / 1000 - Number(c.dataset.started)));
+  c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
 function claims(v, root) {
   const board = el("section", "board", el("div", "pillar glass"),
     el("div", "heads", el("h3", "bear", "Bear"), el("h3", "ref", "Referee"), el("h3", "bull", "Bull")));
   const button = (c) => {
-    const faded = ["unsupported", "contradicted", "failed_checks"].includes(c.status);
+    const faded = v.mode === "report" && ["unsupported", "contradicted", "failed_checks"].includes(c.status);
     const text = el("span", "text", el("span", "who", NAMES[c.side]), el("span", "title", c.title),
       c.key ? el("span", "key", `${c.key.label} `, el("b", "", c.key.value)) : null);
-    const mark = el("span", "mark", c.side === "bear" ? [el("span", "", c.word), shape(c.status)] : [shape(c.status), el("span", "", c.word)]);
+    const still = c.status in LIVE_WORDS;
+    const sign = c.status === "judging" ? el("span", "judging-dot") : c.status === "waiting" ? null : shape(c.status);
+    const before = seen.run === v.run.id ? seen.status[c.ref] : c.status;
+    const mark = el("span", `mark${before in LIVE_WORDS && !still ? " fresh" : ""}`,
+      c.side === "bear" ? [el("span", "", c.word), sign] : [sign, el("span", "", c.word)]);
+    if (still) return el("div", `claim still ${c.side}`, c.side === "bear" ? [text, mark] : [mark, text]);
     const b = el("button", `claim ${c.side}${faded ? " out" : ""}`, c.side === "bear" ? [text, mark] : [mark, text]);
     b.type = "button";
+    b.dataset.focus = c.ref;
     b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => openSheet(c, root, b);
     return b;
   };
+  const ghost = (side) => {
+    const parts = [el("span", "text", el("span", "ghost")), el("span", "mark")];
+    const g = el("div", `claim still ${side}`, side === "bear" ? parts : parts.reverse());
+    g.setAttribute("aria-hidden", "true");
+    return g;
+  };
   const { bear, bull } = v.claims;
+  if (v.mode !== "report") {
+    for (let i = 0; i < Math.max(4, bear.length, bull.length); i += 1) {
+      board.append(el("div", "row", bear[i] ? button(bear[i]) : ghost("bear"), bull[i] ? button(bull[i]) : ghost("bull")));
+    }
+    seen = { run: v.run.id, status: Object.fromEntries([...bear, ...bull].map((c) => [c.ref, c.status])) };
+    return board;
+  }
   for (let i = 0; i < Math.max(bear.length, bull.length); i += 1) {
     board.append(el("div", "row", bear[i] ? button(bear[i]) : el("span", "claim bear"), bull[i] ? button(bull[i]) : null));
   }
@@ -224,17 +240,26 @@ function closing(v) {
       list("What is missing", s.missing_information), list("What to check next", s.watch_next)));
 }
 
-export default function ({ data, parentElement }) {
-  const root = parentElement.querySelector("#thesis-debate");
+export default function ({ data, parentElement, setTriggerValue }) {
+  const root = parentElement.querySelector(".thesis");
+  const page = root.querySelector(".page") || root.appendChild(el("div", "page"));
   const v = data;
-  const stamp = JSON.stringify([v.run.id, v.run.created]);
-  if (root.dataset.stamp === stamp) return; // keep an opened sheet when the page refreshes
-  root.dataset.stamp = stamp;
-  root.replaceChildren(
-    ...(v.run.older_referee ? [el("p", "notice", "This run was judged by an earlier version of the Referee with known mistakes. Prefer a newer run.")] : []),
-    ...v.problems.map((p) => el("p", "notice", p)),
-    company(v), verdict(v.verdict), trace(v.trace), claims(v, root), closing(v),
-    el("footer", "foot", el("span", "", "Research tool only, not financial advice."),
-      el("span", "", "AI explanations can be wrong."),
-      el("span", "", `${v.run.model}, run ${v.run.id}`)));
+  const stamp = JSON.stringify(v);
+  if (root.dataset.stamp !== stamp) {
+    root.dataset.stamp = stamp;
+    // an open claim sheet sits outside .page, so a live update never closes it
+    const focused = root.getRootNode().activeElement?.dataset?.focus;
+    const footer = el("footer", "foot", el("span", "", "Research tool only, not financial advice."),
+      el("span", "", "AI explanations can be wrong."), v.run.model ? el("span", "", `${v.run.model}, run ${v.run.id}`) : null);
+    const head = [company(v)];
+    if (v.run.older_referee) head.unshift(el("p", "notice", "This run was judged by an earlier version of the Referee with known mistakes. Prefer a newer run."));
+    head.unshift(...(v.problems || []).map((p) => el("p", "notice", p)));
+    page.replaceChildren(...head, ...(v.mode === "report"
+      ? [verdict(v.verdict), trace(v.trace), claims(v, root), closing(v)]
+      : [live(v, (x) => setTriggerValue("act", x)), trace(v.trace), claims(v, root)]), footer);
+    tick(root);
+    if (focused) page.querySelector(`[data-focus="${focused}"]`)?.focus();
+  }
+  const timer = setInterval(() => tick(root), 1000);
+  return () => clearInterval(timer);
 }

@@ -3,7 +3,8 @@
 1. every cited ID exists;
 2. every figure matches a cited fact (value, name and period) or appears in a cited passage;
 3. a quotation appears word for word in a cited passage;
-4. direction words agree with the figures, and reported results are not called forecasts.
+4. direction words agree with the figures, and reported results are not called forecasts;
+5. an explanation comes from a passage about the same period (limits the rating, not final).
 """
 
 from __future__ import annotations
@@ -14,9 +15,11 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from thesis.evidence.pack import EvidencePack
+from thesis.evidence.periods import explanation_mismatches, quote_mismatch
 from thesis.models import Claim, ClaimKind, Fact, format_value
 
-Severity = Literal["fail", "warn"]
+# fail: rejected. cap: at most partly supported. warn: shown, no effect on the rating.
+Severity = Literal["fail", "cap", "warn"]
 
 PLACEHOLDER = re.compile(r"[(\[]?\$?\{\s*([FP]\d+)\s*\}"
                          r"(\s*(?:%|percent\b|percentage points\b|points\b|billion\b|million\b|"
@@ -73,6 +76,10 @@ class CheckedClaim(BaseModel):
     @property
     def rejected(self) -> bool:
         return any(i.severity == "fail" for i in self.issues)
+
+    @property
+    def needs_repair(self) -> bool:
+        return any(i.severity in ("fail", "cap") for i in self.issues)
 
 
 def base_metric(metric: str) -> str:
@@ -295,6 +302,11 @@ def check_claim(claim: Claim, pack: EvidencePack) -> CheckedClaim:
     guidance = any(p.kind == "guidance" for p in passages)
     if facts and not passages and FORWARD.search(text):
         add(4, "fail", "Presents reported figures as a forecast.")
+
+    for message in explanation_mismatches(text, cited, pack):
+        add(5, "cap", message)
+    if message := quote_mismatch(claim.quote, text, cited, pack):
+        add(5, "warn", message)
 
     checked = claim.model_copy(update={
         "evidence_ids": cited, "title": title, "kind": classify(text, facts, guidance)})

@@ -10,8 +10,11 @@ statement_label:
 - unsupported: the evidence does not establish it.
 - contradicted: the evidence, or another fact in the table, shows the opposite.
 
+Each passage says which period it covers. A reason given for one period does not explain another: a passage about a later quarter cannot explain last year's figures.
+
 STEP 2, the implication. Take the figures as given and ask whether the conclusion really follows from them.
 The implication is a judgement, so the evidence does not need to say it in so many words. A cautious judgement that uses "could" or "may" about a sensible consequence follows. Hedging does not rescue a conclusion: if the figures point the other way, it does not follow even with "could".
+SIZE, when shown, is calculated by code and is correct. A change worth less than 1% of the company's revenue or assets gives no good reason for a conclusion about the company as a whole, however large its percentage looks.
 implication_verdict:
 - follows: a careful reader would accept it as a reasonable judgement.
 - overstated: the direction is reasonable but it claims more than the evidence can show.

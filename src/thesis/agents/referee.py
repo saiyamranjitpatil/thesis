@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from thesis.agents.analysts import prompt
 from thesis.agents.llm import OllamaClient
 from thesis.evidence.pack import EvidencePack
+from thesis.evidence.scale import claim_scales
 from thesis.evidence.trends import pace_checks, stale_trends, trends_for
 from thesis.evidence.verify import SENTENCE, CheckedClaim, figure_problems, newer_data
 from thesis.models import Label, Materiality, Ruling, Synthesis
@@ -74,6 +75,9 @@ def claim_brief(checked: CheckedClaim, pack: EvidencePack) -> str:
     if later := newer_data(claim.evidence_ids, pack):
         parts += ["", "NEWER DATA for the same measures (not cited by the claim)",
                   *map(pack.fact_line, later)]
+    if sizes := claim_scales(claim.title, claim.evidence_ids, pack.facts, pack.scales):
+        parts += ["", "SIZE (calculated by code, treat as correct)",
+                  *(s.describe() for s in sizes)]
     parts += ["", "Reply with JSON."]
     return "\n".join(parts)
 
@@ -154,9 +158,17 @@ def finalise(a: Assessment, checked: CheckedClaim, pack: EvidencePack) -> Ruling
         notes.append("The Referee gave no explanation for this rating.")
 
     ruling = a.ruling().model_copy(update={"reason": " ".join(kept), "notes": notes})
+    claim = checked.claim
+    if sizes := claim_scales(claim.title, claim.evidence_ids, pack.facts, pack.scales):
+        ruling.materiality = sizes[0].level
+        ruling.scale = [s.describe() for s in sizes]
     if stale := stale_trends(checked, pack):
         ruling.label = max(ruling.label, "partly_supported", key=SEVERITY.index)
         ruling.notes += [f"The claim leaves out newer data. {t.describe()}" for t in stale]
+    if capped := [i.message for i in checked.issues if i.severity == "cap"]:
+        ruling.label = max(ruling.label, "partly_supported", key=SEVERITY.index)
+        ruling.notes += capped
+    ruling.notes += [i.message for i in checked.issues if i.severity == "warn"]
     if pace := pace_checks(checked, pack):
         if all(t.latest.value <= t.annual.value for t in pace):
             ruling.label = max(ruling.label, "partly_supported", key=SEVERITY.index)

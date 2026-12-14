@@ -77,6 +77,11 @@ class SecClient:
                 time.sleep(2.0 * (attempt + 1))
         raise SecError(f"SEC request failed: {problem} for {url}")
 
+    def companies(self) -> list[tuple[str, str]]:
+        """Every (ticker, registered name) the SEC lists, largest companies first."""
+        rows = json.loads(self.get_text(TICKERS_URL, max_age_s=7 * DAY)).values()
+        return [(row["ticker"].upper(), row["title"]) for row in rows]
+
     def lookup(self, ticker: str) -> tuple[int, str]:
         """Resolve a ticker to (CIK, registered name)."""
         wanted = ticker.strip().upper().replace(".", "-")

@@ -57,6 +57,13 @@ class Store:
                              (run_id, name)).fetchone()
         return json.loads(row["payload"]) if row else None
 
+    def stages(self, run_id: str) -> dict[str, Any]:
+        """Everything saved so far for a run."""
+        with self._connect() as db:
+            rows = db.execute("SELECT name, payload FROM stages WHERE run_id = ?",
+                              (run_id,)).fetchall()
+        return {r["name"]: json.loads(r["payload"]) for r in rows}
+
     def run(self, run_id: str) -> dict | None:
         with self._connect() as db:
             row = db.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()

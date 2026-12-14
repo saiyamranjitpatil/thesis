@@ -133,12 +133,36 @@ class Thesis(BaseModel):
 Label = Literal["supported", "partly_supported", "unsupported", "contradicted"]
 Materiality = Literal["high", "medium", "low"]
 
+MATTERS, LARGE = 1.0, 5.0  # percent of revenue, assets or income
+
+
+class Scale(BaseModel):
+    """The size of one fact relative to the company."""
+
+    share: float  # percent
+    base: str  # what it is a percentage of
+    is_change: bool
+    label: str
+    history: str = ""
+
+    @property
+    def level(self) -> Materiality:
+        return "high" if self.share >= LARGE else "medium" if self.share >= MATTERS else "low"
+
+    def describe(self) -> str:
+        share = f"{self.share:.1f}%" if self.share >= 0.1 else "less than 0.1%"
+        subject = f"change in {self.label}" if self.is_change else self.label
+        text = f"{subject[0].upper()}{subject[1:]}: {share} of {self.base}"
+        return f"{text}; {self.history}." if self.history else f"{text}."
+
 
 class Ruling(BaseModel):
     reason: str  # the Referee's words
     label: Label
     materiality: Materiality
     notes: list[str] = Field(default_factory=list)  # written by code, not the model
+    # sizes behind `materiality`; empty when it is the Referee's opinion
+    scale: list[str] = Field(default_factory=list)
 
 
 class Contradiction(BaseModel):

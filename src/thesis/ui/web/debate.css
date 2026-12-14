@@ -1,24 +1,3 @@
-:host, #thesis-debate {
-  --line: rgba(255,255,255,.10); --line-strong: rgba(255,255,255,.24);
-  --ink: #F4F5F2; --soft: #B4B7B1; --dim: #A0A39D;
-  --good: #22C55E; --part: #E0B252; --bad: #F0776B;
-  --glass: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.035) 45%, rgba(255,255,255,.06));
-  --edge: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.08);
-  --sans: Geist, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
-}
-* { box-sizing: border-box; min-width: 0; margin: 0; }
-#thesis-debate { color: var(--ink); font: 400 15px/1.55 var(--sans); }
-h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.02em; }
-a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-a:hover { text-decoration-color: var(--ink); }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.label { color: var(--dim); font-size: 13px; }
-.mono { font-family: var(--mono); }
-.notice { padding: 8px 0; color: var(--part); font-size: 14px; }
-.glass { background: var(--glass); box-shadow: var(--edge), 0 24px 60px rgba(0,0,0,.35);
-         -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); }
-
 /* company */
 .company { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr); gap: 32px; padding: 36px 0 32px; }
 .company h1 { font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
@@ -107,6 +86,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); }
 .panel .note p + p { margin-top: 8px; }
 .panel .note { margin-bottom: 22px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 14px; }
 .panel .note .label { display: block; margin-bottom: 2px; }
+.panel .soft { color: var(--soft); font-size: 14px; margin-top: 4px; }
 .fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .fact .num { font: 400 16px/1.5 var(--mono); text-align: right; }
 .fact .meta { grid-column: 1 / -1; color: var(--dim); font-size: 13px; }
@@ -125,9 +105,27 @@ mark { background: none; color: var(--ink); text-decoration: underline; text-dec
 .closing .folds summary { color: var(--ink); font-size: 16px; padding: 14px 0; width: auto; }
 .closing .folds > details > :not(summary) { margin: 0 0 18px; }
 .closing ul { padding-left: 16px; display: grid; gap: 8px; }
-.foot { margin-top: 56px; color: var(--dim); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+/* live run */
+.livebar { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.livebar .sub { color: var(--soft); margin-top: 10px; min-height: 24px; }
+.progress { margin-top: 44px; }
+.progress .scale { display: flex; justify-content: space-between; }
+.progress .scale span { position: static; }
+.node.todo { opacity: .45; }
+.node.now .name::before, .judging-dot { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ink); margin-right: 8px; animation: breathe 1.6s ease-in-out infinite; }
+.judging-dot { margin: 0 3px; }
+@keyframes breathe { 50% { opacity: .25; } }
+.mark.fresh { animation: land .5s ease-out; }
+@keyframes land { from { transform: scale(1.25); opacity: 0; } }
+.claim.still { cursor: default; } .claim.still:hover { background: none; } .claim.still:hover .title { text-decoration: none; }
+.ghost { display: block; height: 10px; width: 62%; border-radius: 5px; background: rgba(255,255,255,.07); }
+.claim.bull .ghost { margin-left: auto; }
 
 @media (max-width: 900px) {
+  .livebar { display: block; } .livebar .quiet { margin-top: 18px; }
+  .claim.bull .ghost { margin-left: 0; }
   .company { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 0; }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .verdict { padding: 26px 20px 18px; border-radius: 20px; }
@@ -147,7 +145,7 @@ mark { background: none; color: var(--ink); text-decoration: underline; text-dec
   dialog { inset: auto 8px 8px 8px; width: auto; height: 86vh; }
   .top, .panel { padding-inline: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { dialog[open], .mark.fresh, .node.now .name::before, .judging-dot { animation: none; } }
 @media (prefers-reduced-transparency: reduce) {
   .glass, dialog.glass { background: #16191A; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

@@ -16,6 +16,7 @@ from thesis.data.filings import load_filing_text
 from thesis.data.metrics import load_financials
 from thesis.data.sec import SecClient
 from thesis.evidence.pack import EvidencePack, build_pack
+from thesis.evidence.scale import measure_all
 from thesis.evidence.score import Audited, Verdict, score
 from thesis.evidence.verify import CheckedClaim, check_claim, drop_unbacked_sentences
 from thesis.models import Financials, Ruling, Side, Synthesis, Thesis
@@ -90,8 +91,10 @@ class Pipeline:
                     "pack": pack.model_dump(mode="json")}
 
         saved = self._stage(run_id, "evidence", make)
-        return (Financials.model_validate(saved["financials"]),
-                EvidencePack.model_validate(saved["pack"]))
+        financials = Financials.model_validate(saved["financials"])
+        pack = EvidencePack.model_validate(saved["pack"])
+        pack.scales = measure_all(pack.facts, financials)
+        return financials, pack
 
     def _run(self, ticker: str, run_id: str, progress: Progress) -> Report:
         financials, pack = self.evidence(ticker, run_id, progress)
@@ -126,7 +129,7 @@ class Pipeline:
             for side, thesis in theses.items():
                 for number, claim in enumerate(thesis.claims, start=1):
                     checked, repaired = check_claim(claim, pack), False
-                    if checked.rejected:
+                    if checked.needs_repair:
                         progress(f"Asking {side.title()} to fix claim {number}", 0.42)
                         try:
                             retry = check_claim(repair_claim(
@@ -134,7 +137,9 @@ class Pipeline:
                         except LLMError as exc:
                             problems.append(str(exc))
                         else:
-                            if not retry.rejected:
+                            # never trade a usable claim for one that still has problems
+                            if not retry.needs_repair or (
+                                    checked.rejected and not retry.rejected):
                                 checked, repaired = retry, True
                     out.append({"side": side, "repaired": repaired,
                                 "checked": checked.model_dump(mode="json")})

@@ -1699,7 +1699,7 @@
  "passages": [
   {
    "id": "P1",
-   "text": "In September 2026, NVIDIA’s Board of Directors approved an increase of $150 billion to the company’s share repurchase authorization, without expiration. During the third quarter of fiscal 2027, NVIDIA returned $28.1 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the third quarter, the company had approximately $227.3 billion remaining under its share repurchase authorization. NVIDIA will pay its next quarterly cash dividend of $0.25 per share on December 23, 2026, to all shareholders of record on December 2, 2026. Q3 Fiscal 2027 Summary Outlook NVIDIA’s outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: •Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. •GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%. •GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively.",
+   "text": "In September 2026, NVIDIA\u2019s Board of Directors approved an increase of $150 billion to the company\u2019s share repurchase authorization, without expiration. During the third quarter of fiscal 2027, NVIDIA returned $28.1 billion to shareholders in the form of shares repurchased and cash dividends. As of the end of the third quarter, the company had approximately $227.3 billion remaining under its share repurchase authorization. NVIDIA will pay its next quarterly cash dividend of $0.25 per share on December 23, 2026, to all shareholders of record on December 2, 2026. Q3 Fiscal 2027 Summary Outlook NVIDIA\u2019s outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: \u2022Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. \u2022GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%. \u2022GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively.",
    "section": "Earnings release",
    "kind": "guidance",
    "source": {
@@ -1714,7 +1714,7 @@
   {
    "id": "P2",
    "text": "Situations that may result in excess or obsolete inventory or excess product purchase commitments include changes in business and economic conditions, changes in market conditions, sudden and significant decreases in demand for our products, including potential cancellation or deferral of customer purchase orders, inventory obsolescence because of changing technology and customer requirements, new product introductions resulting in less demand for existing products or inconsistent spikes in demand, failure to estimate customer demand properly, ordering in advance of historical lead-times, government regulations and the impact of changes in future demand, or increase in demand for competitive products, including competitive actions.",
-   "section": "10-K · Management discussion",
+   "section": "10-K \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000021",
@@ -1728,7 +1728,7 @@
   {
    "id": "P3",
    "text": "Data Center revenue was $107.6 billion, up 110% from a year ago and up 21% sequentially. Our Hyperscale and AI Clouds, Industrial, & Enterprise revenue by market platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs, and the continued growth of Blackwell Ultra. Data Center Hopper products revenue to China during the quarter were $2.4 billion. Edge Computing revenue was $8.2 billion, up 42% from a year ago and up 14% sequentially. Strong Blackwell workstation sales and edge compute for Physical AI applications drove the increases, while higher memory and system prices continue to affect consumer PC demand. Gross margin increased from a year ago on improved mix from Blackwell Ultra. Gross margin decreased slightly sequentially, reflecting the initial Rubin ramp. Operating expenses were up 57% from a year ago and up 9% sequentially. These increases were driven by higher compute infrastructure and employee compensation and benefits costs.",
-   "section": "10-Q · Management discussion",
+   "section": "10-Q \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1742,7 +1742,7 @@
   {
    "id": "P4",
    "text": "The rule also strengthens and creates new due diligence requirements, including the need to obtain sufficient information from foreign data centers about their customer diligence checks for direct or indirect ownership or control by persons in specified restricted jurisdictions. These requirements restrict covered sales and deployments of our products and impose additional compliance obligations. Restrictions on access to our products may accelerate adoption of competing technologies and permanently reduce our market share, even if restrictions are later eased. These and future changes to export controls or their implementation may make certain markets commercially inaccessible and materially adversely affect our competitive position, revenue, profitability and growth.",
-   "section": "10-Q · Management discussion",
+   "section": "10-Q \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1755,8 +1755,8 @@
   },
   {
    "id": "P5",
-   "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, frontier labs, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, neoclouds, frontier labs, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers, and this trend may continue. Direct Customers – For the third quarter of fiscal year 2027, three direct customers represented 14%, 11%, and 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For the first nine months of fiscal year 2027, four direct customers represented 13%, 12%, 12%, and 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
-   "section": "10-Q · Management discussion",
+   "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, frontier labs, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, neoclouds, frontier labs, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers, and this trend may continue. Direct Customers \u2013 For the third quarter of fiscal year 2027, three direct customers represented 14%, 11%, and 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For the first nine months of fiscal year 2027, four direct customers represented 13%, 12%, 12%, and 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
+   "section": "10-Q \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1769,8 +1769,8 @@
   },
   {
    "id": "P6",
-   "text": "Extending our technology and platform leadership in AI. We provide a complete, end-to-end accelerated computing platform for AI, addressing both training and inferencing. This includes full-stack data center-scale compute and networking solutions across processing units, interconnects, systems, and software. Our compute solutions include all three major processing units in AI servers – GPUs, CPUs, and DPUs. GPUs are uniquely suited to AI, and we will continue to add AI-specific features to our GPU architecture to further extend our leadership position.",
-   "section": "10-K · Business",
+   "text": "Extending our technology and platform leadership in AI. We provide a complete, end-to-end accelerated computing platform for AI, addressing both training and inferencing. This includes full-stack data center-scale compute and networking solutions across processing units, interconnects, systems, and software. Our compute solutions include all three major processing units in AI servers \u2013 GPUs, CPUs, and DPUs. GPUs are uniquely suited to AI, and we will continue to add AI-specific features to our GPU architecture to further extend our leadership position.",
+   "section": "10-K \u00b7 Business",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000021",
@@ -1784,7 +1784,7 @@
   {
    "id": "P7",
    "text": "managing supply and demand, revenue volatility, quality issues, increased inventory provisions, decreases in product yields, higher material costs, and increased warranty costs. We have significantly increased our supply and capacity commitments to $390 billion and had $8 billion of prepaid assets with certain suppliers as of October 25, 2026, to meet future demand. Refer to Note 10 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q. Customers may defer purchasing new and existing architectures due to constraints on the availability of data center infrastructure, and limited capital to fund purchases. These factors could adversely affect the timing of our revenue and result in increased supply chain expenses.",
-   "section": "10-Q · Management discussion",
+   "section": "10-Q \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1797,8 +1797,8 @@
   },
   {
    "id": "P8",
-   "text": "Refer to Part II, Item 1A, “Risk Factors—Our business exposes us to the burdens and risks associated with litigation, as well as government and regulatory inquiries, investigations, proceedings and actions, any of which could divert management’s time and attention and adversely affect our business, financial condition, reputation and stock price.” and “—Our continued success depends significantly on the talents and efforts of our employees, executives and senior leadership team. If we are unable to continue to attract, retain and motivate these individuals, our business may be harmed” as well as to Note 10 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for a discussion of significant developments in our legal proceedings since January 25, 2026. Export Control Compliance",
-   "section": "10-Q · Management discussion",
+   "text": "Refer to Part II, Item 1A, \u201cRisk Factors\u2014Our business exposes us to the burdens and risks associated with litigation, as well as government and regulatory inquiries, investigations, proceedings and actions, any of which could divert management\u2019s time and attention and adversely affect our business, financial condition, reputation and stock price.\u201d and \u201c\u2014Our continued success depends significantly on the talents and efforts of our employees, executives and senior leadership team. If we are unable to continue to attract, retain and motivate these individuals, our business may be harmed\u201d as well as to Note 10 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for a discussion of significant developments in our legal proceedings since January 25, 2026. Export Control Compliance",
+   "section": "10-Q \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1812,7 +1812,7 @@
   {
    "id": "P9",
    "text": "Our primary sources of liquidity include cash, cash equivalents, marketable debt and equity securities, and cash generated by our operations. As of October 25, 2026, we had $53.5 billion in cash, cash equivalents, and marketable debt securities as well as $44.2 billion of marketable equity securities. We believe that we have sufficient liquidity to meet our operating requirements for at least the next twelve months and for the foreseeable future, including our future obligations. We continuously evaluate our liquidity and capital resources, including our access to external capital, to ensure we can finance future capital requirements and commitments. Our marketable securities as of October 25, 2026, consisted primarily of publicly held equity securities and debt securities issued by the U.S. government and its agencies. These marketable securities are primarily denominated in U.S. dollars. Refer to Note 5 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for additional information.",
-   "section": "10-Q · Management discussion",
+   "section": "10-Q \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1825,7 +1825,7 @@
   },
   {
    "id": "P10",
-   "text": "Accounts receivable was $81.0 billion with 64 days sales outstanding (DSO), up from 60 days sequentially, driven by shipment linearity from our Rubin launch and extended payment terms on large, multi-quarter agreements with certain investment-grade customers. Inventory was $39.7 billion, up from $31.6 billion sequentially, to support our Rubin product ramp. Cash flow from operating activities was $48.3 billion, up from $23.8 billion a year ago and up from $24.1 billion a quarter ago. The year-on-year increases reflect growth in revenue, while the sequential increase was also impacted by the timing of federal cash tax payments. We repaid $1.0 billion of senior notes in the third quarter. Outlook Outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: •Revenue is expected to be $130.0 billion, plus or minus 3%. We are not assuming any Data Center compute revenue from China in our outlook. •GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.",
+   "text": "Accounts receivable was $81.0 billion with 64 days sales outstanding (DSO), up from 60 days sequentially, driven by shipment linearity from our Rubin launch and extended payment terms on large, multi-quarter agreements with certain investment-grade customers. Inventory was $39.7 billion, up from $31.6 billion sequentially, to support our Rubin product ramp. Cash flow from operating activities was $48.3 billion, up from $23.8 billion a year ago and up from $24.1 billion a quarter ago. The year-on-year increases reflect growth in revenue, while the sequential increase was also impacted by the timing of federal cash tax payments. We repaid $1.0 billion of senior notes in the third quarter. Outlook Outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: \u2022Revenue is expected to be $130.0 billion, plus or minus 3%. We are not assuming any Data Center compute revenue from China in our outlook. \u2022GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.",
    "section": "Earnings release",
    "kind": "guidance",
    "source": {
@@ -1839,8 +1839,8 @@
   },
   {
    "id": "P11",
-   "text": "Geopolitical tensions, trade restrictions and government policies favoring domestic suppliers may further limit our access to international markets and accelerate customers’ adoption of competing products. Conflicting requirements across jurisdictions may further require us to change our products, restructure operations or withdraw from certain markets. Restrictions on cross-border transfers of technology, capital and personnel may disrupt our research and development, manufacturing and customer support. Relocating these activities or establishing alternative capabilities may involve substantial costs and delays, and we may be unable to replace lost capacity, expertise or customer relationships. These developments may permanently impair our competitive position, even if the underlying restrictions are later eased. Product, system security, and data protection incidents or breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue, increase our expenses, and significantly harm our business and reputation.",
-   "section": "10-Q · Risk factors",
+   "text": "Geopolitical tensions, trade restrictions and government policies favoring domestic suppliers may further limit our access to international markets and accelerate customers\u2019 adoption of competing products. Conflicting requirements across jurisdictions may further require us to change our products, restructure operations or withdraw from certain markets. Restrictions on cross-border transfers of technology, capital and personnel may disrupt our research and development, manufacturing and customer support. Relocating these activities or establishing alternative capabilities may involve substantial costs and delays, and we may be unable to replace lost capacity, expertise or customer relationships. These developments may permanently impair our competitive position, even if the underlying restrictions are later eased. Product, system security, and data protection incidents or breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue, increase our expenses, and significantly harm our business and reputation.",
+   "section": "10-Q \u00b7 Risk factors",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1854,7 +1854,7 @@
   {
    "id": "P12",
    "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively. Operating Expenses",
-   "section": "10-K · Management discussion",
+   "section": "10-K \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000021",
@@ -1868,7 +1868,7 @@
   {
    "id": "P13",
    "text": "Our competitive position has been harmed, and our competitive position and future results will be further harmed, over the long term, if customers purchase product from competitors, if customers develop their own internal solution, if we are unable to provide contractual warranty or other extended service obligations, if the USG does not grant licenses in a timely manner or denies licenses to significant customers or if we incur significant transition costs. The licensing process may not be resolved before significant business opportunities evaporate. Even if the USG grants any requested licenses, the licenses have already and may in the future be temporary, impose burdensome conditions regarding the installation, maintenance, and use of such products, or include financial or economic requirements that we or our customers or end users cannot or choose not to fulfill. The licensing requirements have already and may in the future benefit certain of our competitors, as the licensing process will make our pre-sale and post-sale technical support efforts more cumbersome and less certain and encourage customers to pursue alternatives to our products.",
-   "section": "10-Q · Risk factors",
+   "section": "10-Q \u00b7 Risk factors",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000101",
@@ -1881,8 +1881,8 @@
   },
   {
    "id": "P14",
-   "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, Neocloud builders, AI model makers, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue. Direct Customers – For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
-   "section": "10-K · Management discussion",
+   "text": "We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, AI model makers, and system integrators. Certain direct customers may use either internal resources or third-party system integrators to complete their build. We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, Neocloud builders, AI model makers, enterprises, and public sector entities. Our revenue is concentrated among a limited number of direct and indirect customers and this trend may continue. Direct Customers \u2013 For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment.",
+   "section": "10-K \u00b7 Management discussion",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000021",
@@ -1896,7 +1896,7 @@
   {
    "id": "P15",
    "text": "We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to customers who purchase directly or indirectly from us, and our revenue could be adversely affected if we lose or are prevented from selling to any of these customers.",
-   "section": "10-K · Risk factors",
+   "section": "10-K \u00b7 Risk factors",
    "kind": "filing",
    "source": {
     "accession": "0001045810-26-000021",
@@ -1941,5 +1941,434 @@
  "missing": [],
  "warnings": [
   "A stock split was detected. Per-share values filed before 2024-08-28 are omitted so bases are not mixed."
- ]
+ ],
+ "scales": {
+  "F1": {
+   "share": 100.0,
+   "base": "revenue",
+   "is_change": false,
+   "label": "revenue",
+   "history": ""
+  },
+  "F35": {
+   "share": 100.0,
+   "base": "revenue",
+   "is_change": false,
+   "label": "revenue",
+   "history": ""
+  },
+  "F71": {
+   "share": 100.0,
+   "base": "revenue",
+   "is_change": false,
+   "label": "revenue",
+   "history": ""
+  },
+  "F107": {
+   "share": 100.0,
+   "base": "revenue",
+   "is_change": false,
+   "label": "revenue",
+   "history": ""
+  },
+  "F143": {
+   "share": 100.0,
+   "base": "revenue",
+   "is_change": false,
+   "label": "revenue",
+   "history": ""
+  },
+  "F190": {
+   "share": 55.723712287843476,
+   "base": "revenue",
+   "is_change": true,
+   "label": "revenue",
+   "history": ""
+  },
+  "F203": {
+   "share": 53.31540188663341,
+   "base": "revenue",
+   "is_change": true,
+   "label": "revenue",
+   "history": ""
+  },
+  "F216": {
+   "share": 39.56737582083746,
+   "base": "revenue",
+   "is_change": true,
+   "label": "revenue",
+   "history": "within its range for the 3 years before (+0.2 to +125.9%)"
+  },
+  "F96": {
+   "share": 72.71757329043695,
+   "base": "revenue",
+   "is_change": false,
+   "label": "gross margin",
+   "history": ""
+  },
+  "F132": {
+   "share": 74.98869705816992,
+   "base": "revenue",
+   "is_change": false,
+   "label": "gross margin",
+   "history": ""
+  },
+  "F167": {
+   "share": 71.06808435754708,
+   "base": "revenue",
+   "is_change": false,
+   "label": "gross margin",
+   "history": ""
+  },
+  "F226": {
+   "share": 6.493049654851288,
+   "base": "operating income",
+   "is_change": true,
+   "label": "gross margin",
+   "history": "within its range for the 3 years before (-8.0 to +15.8 points)"
+  },
+  "F97": {
+   "share": 54.121663766783755,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating margin",
+   "history": ""
+  },
+  "F133": {
+   "share": 62.417526839697466,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating margin",
+   "history": ""
+  },
+  "F168": {
+   "share": 60.38168363141272,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating margin",
+   "history": ""
+  },
+  "F227": {
+   "share": 3.371623786961825,
+   "base": "operating income",
+   "is_change": true,
+   "label": "operating margin",
+   "history": "within its range for the 3 years before (-21.6 to +38.5 points)"
+  },
+  "F78": {
+   "share": 48.84934834706674,
+   "base": "revenue",
+   "is_change": false,
+   "label": "net income",
+   "history": ""
+  },
+  "F114": {
+   "share": 55.848027157712444,
+   "base": "revenue",
+   "is_change": false,
+   "label": "net income",
+   "history": ""
+  },
+  "F150": {
+   "share": 55.60253406070261,
+   "base": "revenue",
+   "is_change": false,
+   "label": "net income",
+   "history": ""
+  },
+  "F206": {
+   "share": 33.04290520088584,
+   "base": "revenue",
+   "is_change": true,
+   "label": "net income",
+   "history": ""
+  },
+  "F219": {
+   "share": 21.852105697005623,
+   "base": "revenue",
+   "is_change": true,
+   "label": "net income",
+   "history": "within its range for the 3 years before (-55.2 to +581.3%)"
+  },
+  "F169": {
+   "share": 55.60253406070261,
+   "base": "revenue",
+   "is_change": false,
+   "label": "net margin",
+   "history": ""
+  },
+  "F117": {
+   "share": 49.11147382698453,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating cash flow",
+   "history": ""
+  },
+  "F153": {
+   "share": 47.56828348877919,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating cash flow",
+   "history": ""
+  },
+  "F118": {
+   "share": 2.479750492348483,
+   "base": "revenue",
+   "is_change": false,
+   "label": "capital expenditure",
+   "history": ""
+  },
+  "F154": {
+   "share": 2.7980253591308615,
+   "base": "revenue",
+   "is_change": false,
+   "label": "capital expenditure",
+   "history": ""
+  },
+  "F221": {
+   "share": 1.2994470635089703,
+   "base": "revenue",
+   "is_change": true,
+   "label": "capital expenditure",
+   "history": "within its range for the 3 years before (-41.7 to +202.7%)"
+  },
+  "F100": {
+   "share": 44.35343554052723,
+   "base": "revenue",
+   "is_change": false,
+   "label": "free cash flow",
+   "history": ""
+  },
+  "F136": {
+   "share": 46.63172333463604,
+   "base": "revenue",
+   "is_change": false,
+   "label": "free cash flow",
+   "history": ""
+  },
+  "F171": {
+   "share": 44.770258129648326,
+   "base": "revenue",
+   "is_change": false,
+   "label": "free cash flow",
+   "history": ""
+  },
+  "F170": {
+   "share": 8.56588465207606,
+   "base": "revenue",
+   "is_change": false,
+   "label": "R&D expense",
+   "history": ""
+  },
+  "F124": {
+   "share": 9.032177131029293,
+   "base": "total assets",
+   "is_change": false,
+   "label": "inventory",
+   "history": ""
+  },
+  "F160": {
+   "share": 10.349463015526855,
+   "base": "total assets",
+   "is_change": false,
+   "label": "inventory",
+   "history": ""
+  },
+  "F222": {
+   "share": 5.475259062972975,
+   "base": "total assets",
+   "is_change": true,
+   "label": "inventory",
+   "history": "above its range for the 3 years before (+2.4 to +98.0%)"
+  },
+  "F123": {
+   "share": 20.667377532459387,
+   "base": "total assets",
+   "is_change": false,
+   "label": "receivables",
+   "history": ""
+  },
+  "F159": {
+   "share": 18.600310440370787,
+   "base": "total assets",
+   "is_change": false,
+   "label": "receivables",
+   "history": ""
+  },
+  "F223": {
+   "share": 7.447184035047847,
+   "base": "total assets",
+   "is_change": true,
+   "label": "receivables",
+   "history": "within its range for the 3 years before (-17.7 to +161.3%)"
+  },
+  "F155": {
+   "share": 18.563661791810613,
+   "base": "revenue",
+   "is_change": false,
+   "label": "share repurchases",
+   "history": ""
+  },
+  "F156": {
+   "share": 0.45105539553019847,
+   "base": "revenue",
+   "is_change": false,
+   "label": "dividends",
+   "history": ""
+  },
+  "F149": {
+   "share": 0.11994183515638748,
+   "base": "revenue",
+   "is_change": false,
+   "label": "interest expense",
+   "history": ""
+  },
+  "F139": {
+   "share": 7.583265382926677,
+   "base": "total assets",
+   "is_change": false,
+   "label": "total debt",
+   "history": ""
+  },
+  "F174": {
+   "share": 4.094718161728795,
+   "base": "total assets",
+   "is_change": false,
+   "label": "total debt",
+   "history": ""
+  },
+  "F175": {
+   "share": 19.923308656063984,
+   "base": "total assets",
+   "is_change": false,
+   "label": "net cash",
+   "history": ""
+  },
+  "F230": {
+   "share": 100.0,
+   "base": "revenue",
+   "is_change": false,
+   "label": "revenue",
+   "history": ""
+  },
+  "F259": {
+   "share": 50.79071855253618,
+   "base": "revenue",
+   "is_change": true,
+   "label": "revenue",
+   "history": ""
+  },
+  "F255": {
+   "share": 74.8213114188046,
+   "base": "revenue",
+   "is_change": false,
+   "label": "gross margin",
+   "history": ""
+  },
+  "F265": {
+   "share": 2.1066821782234477,
+   "base": "operating income",
+   "is_change": true,
+   "label": "gross margin",
+   "history": ""
+  },
+  "F256": {
+   "share": 66.91757881288629,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating margin",
+   "history": ""
+  },
+  "F266": {
+   "share": 5.6020998206080215,
+   "base": "operating income",
+   "is_change": true,
+   "label": "operating margin",
+   "history": ""
+  },
+  "F244": {
+   "share": 56.35768792514071,
+   "base": "revenue",
+   "is_change": false,
+   "label": "net income",
+   "history": ""
+  },
+  "F262": {
+   "share": 28.81202306550188,
+   "base": "revenue",
+   "is_change": true,
+   "label": "net income",
+   "history": ""
+  },
+  "F310": {
+   "share": 49.66953939819055,
+   "base": "revenue",
+   "is_change": true,
+   "label": "revenue",
+   "history": ""
+  },
+  "F289": {
+   "share": 41.77151398966906,
+   "base": "revenue",
+   "is_change": false,
+   "label": "operating cash flow",
+   "history": ""
+  },
+  "F307": {
+   "share": 38.7559971533739,
+   "base": "revenue",
+   "is_change": false,
+   "label": "free cash flow",
+   "history": ""
+  },
+  "F315": {
+   "share": 1.3953915983669356,
+   "base": "revenue",
+   "is_change": true,
+   "label": "capital expenditure",
+   "history": ""
+  },
+  "F321": {
+   "share": 7.815673799262739,
+   "base": "total assets",
+   "is_change": false,
+   "label": "cash",
+   "history": ""
+  },
+  "F322": {
+   "share": 6.562006297892463,
+   "base": "total assets",
+   "is_change": false,
+   "label": "short term investments",
+   "history": ""
+  },
+  "F324": {
+   "share": 10.67310069104861,
+   "base": "total assets",
+   "is_change": false,
+   "label": "inventory",
+   "history": ""
+  },
+  "F323": {
+   "share": 21.772061431319656,
+   "base": "total assets",
+   "is_change": false,
+   "label": "receivables",
+   "history": ""
+  },
+  "F331": {
+   "share": 8.697486216643203,
+   "base": "total assets",
+   "is_change": false,
+   "label": "total debt",
+   "history": ""
+  },
+  "F332": {
+   "share": 5.680193880511999,
+   "base": "total assets",
+   "is_change": false,
+   "label": "net cash",
+   "history": ""
+  }
+ }
 }
