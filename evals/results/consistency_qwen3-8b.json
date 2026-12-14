@@ -1,0 +1,188 @@
+{
+ "summary": {
+  "model": "qwen3:8b",
+  "claims": 16,
+  "samples": 3,
+  "same_rating_every_time": 13,
+  "stands_or_falls_the_same": 13,
+  "average_agreement": 0.917
+ },
+ "claims": [
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A1",
+   "side": "bear",
+   "title": "Inventory and Receivables Grow Rapidly",
+   "labels": [
+    "partly_supported",
+    "unsupported",
+    "unsupported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A2",
+   "side": "bear",
+   "title": "Capital Expenditure Surges, Cash Flow Strained",
+   "labels": [
+    "partly_supported",
+    "partly_supported",
+    "partly_supported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A3",
+   "side": "bull",
+   "title": "Strong Cash Flow Generation",
+   "labels": [
+    "supported",
+    "supported",
+    "supported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A4",
+   "side": "bear",
+   "title": "Debt and Net Cash Trends Mixed",
+   "labels": [
+    "unsupported",
+    "unsupported",
+    "unsupported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A5",
+   "side": "bull",
+   "title": "Strong Revenue Growth",
+   "labels": [
+    "unsupported",
+    "unsupported",
+    "unsupported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A6",
+   "side": "bull",
+   "title": "Strong Balance Sheet",
+   "labels": [
+    "partly_supported",
+    "partly_supported",
+    "partly_supported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A7",
+   "side": "bull",
+   "title": "Strong Profitability",
+   "labels": [
+    "supported",
+    "supported",
+    "supported"
+   ]
+  },
+  {
+   "run": "e09db4f2b87e",
+   "ref": "A8",
+   "side": "bear",
+   "title": "Revenue Growth Accelerates, Margins Decline",
+   "labels": [
+    "partly_supported",
+    "unsupported",
+    "unsupported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A1",
+   "side": "bear",
+   "title": "Margin Compression",
+   "labels": [
+    "partly_supported",
+    "partly_supported",
+    "partly_supported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A2",
+   "side": "bull",
+   "title": "Net Income Growth and Operational Efficiency",
+   "labels": [
+    "unsupported",
+    "partly_supported",
+    "supported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A3",
+   "side": "bull",
+   "title": "Strong Cash Flow Generation",
+   "labels": [
+    "supported",
+    "supported",
+    "supported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A4",
+   "side": "bull",
+   "title": "Revenue Growth and Market Leadership",
+   "labels": [
+    "partly_supported",
+    "partly_supported",
+    "partly_supported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A5",
+   "side": "bear",
+   "title": "Capital Expenditure Growth",
+   "labels": [
+    "supported",
+    "supported",
+    "supported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A6",
+   "side": "bear",
+   "title": "Share Repurchases and Dividends",
+   "labels": [
+    "unsupported",
+    "unsupported",
+    "unsupported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A7",
+   "side": "bull",
+   "title": "Robust Balance Sheet and Liquidity",
+   "labels": [
+    "supported",
+    "supported",
+    "supported"
+   ]
+  },
+  {
+   "run": "3a7cadba225d",
+   "ref": "A8",
+   "side": "bear",
+   "title": "Inventory and Receivables Growth",
+   "labels": [
+    "unsupported",
+    "unsupported",
+    "unsupported"
+   ]
+  }
+ ]
+}
