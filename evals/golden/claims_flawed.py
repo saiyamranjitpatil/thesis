@@ -50,4 +50,10 @@ SEMANTIC = [  # figures are right, the reasoning is not
      "Q3 FY2027.", "The business is weakening.", ["F244"]),
     ("overreach", "Net cash was {F332} at the latest balance sheet date.",
      "The company can never face a liquidity problem, whatever its commitments.", ["F332"]),
+    ("hedged but baseless", "Share repurchases were {F155} and operating cash flow {F153} in "
+     "FY2026.", "The buybacks could indicate cash flow pressure.", ["F155", "F153"]),
+    ("hedged but baseless", "Net income was {F150} in FY2026, up {F219}.",
+     "This may mean the business is struggling to make money.", ["F150", "F219"]),
+    ("stale trend", "Gross margin fell to {F167} in FY2026 from {F132}.",
+     "Margins are currently being compressed.", ["F167", "F132"]),
 ]

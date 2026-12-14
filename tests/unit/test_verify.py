@@ -4,7 +4,12 @@ import pytest
 
 from tests.factories import COMPANY
 from thesis.evidence.pack import EvidencePack
-from thesis.evidence.verify import check_claim, drop_unbacked_sentences, render_statement
+from thesis.evidence.verify import (
+    check_claim,
+    drop_unbacked_sentences,
+    newer_data,
+    render_statement,
+)
 from thesis.models import Claim, Fact, Passage, Source
 
 SOURCE = Source(accession="a", form="10-K", filed=date(2026, 1, 1), url="https://x")
@@ -116,3 +121,11 @@ def test_attribution_is_strict(statement):
 
 def test_short_and_long_unit_words_match_the_passage():
     assert not layers(claim("Management guides to $91.0B.", ["P2"]))
+
+
+def test_newer_figures_are_found_for_measures_cited_by_year():
+    later = fact("F9", "gross_margin_change", 1.4, "points").model_copy(
+        update={"period": "Q3 FY2027"})
+    pack = PACK.model_copy(update={"facts": [*PACK.facts, later]})
+    assert [f.id for f in newer_data(["F3"], pack)] == ["F9"]
+    assert newer_data(["F1"], pack) == []

@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from thesis.agents.analysts import prompt
 from thesis.agents.llm import OllamaClient
 from thesis.evidence.pack import EvidencePack
-from thesis.evidence.verify import CheckedClaim
+from thesis.evidence.verify import CheckedClaim, newer_data
 from thesis.models import Label, Materiality, Ruling, Synthesis
 
 ImplicationVerdict = Literal["follows", "overstated", "does_not_follow"]
@@ -61,6 +61,9 @@ def claim_brief(checked: CheckedClaim, pack: EvidencePack) -> str:
              "", "CITED EVIDENCE"]
     parts += [pack.fact_line(f) for ref in claim.evidence_ids if (f := pack.fact(ref))]
     parts += [pack.passage_block(p) for ref in claim.evidence_ids if (p := pack.passage(ref))]
+    if later := newer_data(claim.evidence_ids, pack):
+        parts += ["", "NEWER DATA for the same measures (not cited by the claim)",
+                  *map(pack.fact_line, later)]
     parts += ["", "Reply with JSON."]
     return "\n".join(parts)
 

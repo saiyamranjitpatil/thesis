@@ -3,6 +3,7 @@ Judge it only against the cited evidence and the table of financial facts below.
 A claim has a statement and an implication. Judge them separately.
 
 STEP 1, the statement. A correct figure does not make a sentence correct. Check every word that describes size, direction or condition (for example "weak", "soaring", "dangerous" or "minimal") against the figures, comparing them with related facts in the table.
+If NEWER DATA shows a trend has reversed and the claim presents the old trend as current, the statement is at most partly_supported.
 statement_label:
 - supported: the evidence shows everything the statement says, including its descriptive words.
 - partly_supported: the core is shown, but the wording stretches it or leaves out an important qualification.
@@ -10,6 +11,7 @@ statement_label:
 - contradicted: the evidence, or another fact in the table, shows the opposite.
 
 STEP 2, the implication. Take the figures as given and ask whether the conclusion really follows from them.
+The implication is a judgement, so the evidence does not need to say it in so many words. A cautious judgement that uses "could" or "may" about a sensible consequence follows. Hedging does not rescue a conclusion: if the figures point the other way, it does not follow even with "could".
 implication_verdict:
 - follows: a careful reader would accept it as a reasonable judgement.
 - overstated: the direction is reasonable but it claims more than the evidence can show.

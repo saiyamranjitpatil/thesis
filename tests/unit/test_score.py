@@ -36,3 +36,10 @@ def test_a_claim_without_figures_counts_for_less():
     words = [Audited(side="bull", rejected=False, has_figure=False,
                      ruling=Ruling(reason="r", label="supported", materiality="high"))] * 4
     assert score(words).bull.strength == 0.75
+
+
+def test_a_verdict_resting_on_one_ruling_is_low_confidence():
+    verdict = score(claims("bull", ["supported"] * 3 + ["unsupported"])
+                    + claims("bear", ["supported"] * 2 + ["unsupported"] * 2))
+    assert verdict.balance == "favours_bull" and verdict.confidence == "low"
+    assert any("one Referee ruling" in note for note in verdict.notes)

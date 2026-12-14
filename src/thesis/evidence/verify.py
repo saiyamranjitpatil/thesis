@@ -231,6 +231,15 @@ def figure_problems(text: str, facts: list[Fact], passage_text: str,
     return problems
 
 
+def newer_data(cited: list[str], pack: EvidencePack) -> list[Fact]:
+    """Later quarterly or year-to-date figures for measures a claim cites by fiscal year."""
+    annual = {base_metric(f.metric) for ref in cited
+              if (f := pack.fact(ref)) and f.period.startswith("FY")}
+    return [f for f in pack.facts
+            if base_metric(f.metric) in annual and f.period[:2] in ("Q1", "Q2", "Q3", "6M", "9M")
+            and f.id not in cited]
+
+
 def classify(text: str, cited_facts: list[Fact], guidance: bool) -> ClaimKind:
     if guidance and FORWARD.search(text):
         return "management_guidance"

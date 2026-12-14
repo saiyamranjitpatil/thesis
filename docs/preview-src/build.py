@@ -77,7 +77,8 @@ if market:
 
 passages = {p.id: dict(section=p.section, kind=p.kind, text=p.text, filed=str(p.source.filed),
                        accession=p.source.accession,
-                       url=p.source.url + "#:~:text=" + quote(" ".join(p.text.split()[:7]), safe=""))
+                       url=f"{p.source.url}#:~:text="
+                       + quote(" ".join(p.text.split()[:7]), safe=""))
             for p in pack.passages}
 rev, growth = facts["F143"], facts["F216"]
 data = dict(

@@ -65,19 +65,38 @@ def _side(claims: list[Audited]) -> SideScore:
         grounding=round(grounded / count, 3))
 
 
+def _balance(bull: SideScore, bear: SideScore) -> Balance:
+    if bull.stands + bear.stands < 3:
+        return "insufficient"
+    difference = bull.strength - bear.strength
+    if abs(difference) < MIXED_BAND:
+        return "mixed"
+    return "favours_bull" if difference > 0 else "favours_bear"
+
+
+def _fragile(claims: list[Audited], balance: Balance) -> bool:
+    """True if reversing any single ruling would change the balance."""
+    for index, claim in enumerate(claims):
+        if claim.ruling is None or claim.rejected:
+            continue
+        other = "unsupported" if LABEL_WEIGHT[claim.ruling.label] else "supported"
+        flipped = list(claims)
+        flipped[index] = claim.model_copy(update={
+            "ruling": claim.ruling.model_copy(update={"label": other})})
+        if _balance(_side([x for x in flipped if x.side == "bull"]),
+                    _side([x for x in flipped if x.side == "bear"])) != balance:
+            return True
+    return False
+
+
 def score(claims: list[Audited], missing_metrics: int = 0) -> Verdict:
     bull = _side([c for c in claims if c.side == "bull"])
     bear = _side([c for c in claims if c.side == "bear"])
     notes: list[str] = []
     standing = bull.stands + bear.stands
-    difference = bull.strength - bear.strength
-    if standing < 3:
-        balance: Balance = "insufficient"
+    balance = _balance(bull, bear)
+    if balance == "insufficient":
         notes.append("Too few claims survived the audit to compare the two cases.")
-    elif abs(difference) < MIXED_BAND:
-        balance = "mixed"
-    else:
-        balance = "favours_bull" if difference > 0 else "favours_bear"
 
     surviving = standing / max(len(claims), 1)
     if balance == "insufficient" or surviving < 0.5:
@@ -91,6 +110,9 @@ def score(claims: list[Audited], missing_metrics: int = 0) -> Verdict:
             confidence = "low"
             notes.append(f"{side.rejected} {name} claims failed the automated checks, so the "
                          "balance may reflect drafting errors more than the company.")
+    if balance != "insufficient" and _fragile(claims, balance):
+        confidence = "low"
+        notes.append("Reversing one Referee ruling would change the balance.")
     if missing_metrics > 2:
         notes.append(f"{missing_metrics} financial measures were not available.")
     return Verdict(balance=balance, confidence=confidence, bull=bull, bear=bear, notes=notes)
