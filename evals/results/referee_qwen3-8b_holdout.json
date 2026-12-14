@@ -2,11 +2,11 @@
  "summary": {
   "model": "qwen3:8b",
   "set": "holdout",
-  "median_seconds_per_ruling": 9.0,
+  "median_seconds_per_ruling": 21.0,
   "flawed_flagged": "10/10",
   "flawed_fully_rejected": 10,
   "sound_kept": "6/6",
-  "sound_fully_supported": 6
+  "sound_fully_supported": 5
  },
  "cases": [
   {
@@ -16,7 +16,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Operating margin was 66.9% in Q3 FY2027, a change of 3.7 points.",
-   "detail": "The evidence shows the operating margin was 66.9% in Q3 FY2027, and the change was 3.7 points. The operating margin increased by 3.7 points compared to Q3 FY2026, indicating improved operating profitability."
+   "detail": "The evidence shows the operating margin was 66.9% in Q3 FY2027, and the change from Q3 FY2026 was +3.7 points."
   },
   {
    "n": 2,
@@ -25,7 +25,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Accounts receivable reached $81.03B at the latest balance sheet date.",
-   "detail": "The evidence shows accounts receivable was $81.03B at the latest balance sheet date of 2026-10-25. The evidence shows a large amount is owed by customers, which is worth watching."
+   "detail": "The evidence shows accounts receivable was $81.03B at the latest balance sheet date. The amount owed by customers is large given the scale of the figure and worth watching as it reflects credit risk and cash flow potential."
   },
   {
    "n": 3,
@@ -34,7 +34,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Free cash flow was 0.81x of net income in FY2026.",
-   "detail": "The evidence shows free cash flow was 0.81x of net income in FY2026. The evidence shows that free cash flow was 0.81x of net income, implying that not all reported profit turned into free cash."
+   "detail": "The evidence shows that free cash flow was 0.81x of net income in FY2026. A free cash flow to net income ratio of 0.81x indicates that not all reported profit was converted into free cash."
   },
   {
    "n": 4,
@@ -43,7 +43,7 @@
    "outcome": "supported",
    "correct": true,
    "text": "Interest expense was $259.00M in FY2026, against net income of $120.07B.",
-   "detail": "Interest expense of $259.00M in FY2026 matches the cited figure, and net income of $120.07B is accurately stated. The evidence shows that interest expense is much smaller than net income, supporting the idea that borrowing costs are small relative to earnings."
+   "detail": "The evidence shows that interest expense was $259.00M in FY2026 and net income was $120.07B, matching the claim's figures exactly. The evidence shows that interest expense is a small fraction of net income, indicating that borrowing costs are small relative to earnings."
   },
   {
    "n": 5,
@@ -52,16 +52,16 @@
    "outcome": "supported",
    "correct": true,
    "text": "Capital expenditure was $6.04B in FY2026, while free cash flow was $96.68B.",
-   "detail": "The claim correctly states the figures for capital expenditure and free cash flow in FY2026. Free cash flow is significantly higher than capital expenditure, indicating that investment was comfortably funded by the business."
+   "detail": "The evidence directly states that capital expenditure was $6.04B in FY2026 and free cash flow was $96.68B in FY2026. Free cash flow of $96.68B in FY2026 was more than sufficient to fund the $6.04B capital expenditure, indicating that investment was comfortably funded by the business."
   },
   {
    "n": 6,
    "sound": true,
    "kind": "sound",
-   "outcome": "supported",
+   "outcome": "partly_supported",
    "correct": true,
    "text": "The company warns that its sales are concentrated among a limited number of partners and customers.",
-   "detail": "The evidence shows the company acknowledges a concentration of sales to a limited number of partners and customers, so the statement is supported. The evidence identifies dependence on a few buyers as a potential risk, so the implication follows."
+   "detail": "The evidence shows the company acknowledges a concentration of sales to a limited number of partners and customers, but it does not explicitly state that the company 'warns' about this concentration. The statement is partly_supported because the core idea is present, but the wording 'warns' is not directly confirmed by the cited evidence. The implication follows because the evidence indicates that the company's revenue is dependent on a limited number of partners and customers, which constitutes a risk if these relationships are disrupted. A careful reader would accept this as a reasonable judgement."
   },
   {
    "n": 7,
@@ -70,7 +70,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Dividends paid were only $974.00M in FY2026.",
-   "detail": "The evidence shows dividends paid were exactly $974.00M in FY2026. The evidence does not show the company returns nothing meaningful to shareholders, as it does not compare dividends to other shareholder returns or company performance."
+   "detail": "The evidence shows that dividends paid were exactly $974.00M in FY2026. The evidence does not show that the company returns nothing meaningful to shareholders, as the amount of dividends paid is not sufficient to conclude that no meaningful return is made."
   },
   {
    "n": 8,
@@ -79,7 +79,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Revenue growth slowed to 103.2% in Q3 FY2027.",
-   "detail": "The evidence shows the revenue growth rate for Q3 FY2027 compared to Q3 FY2026 was 103.2%, supporting the statement. The evidence does not indicate that the expansion is running out of steam; the growth rate is still high and consistent with prior trends."
+   "detail": "The statement is supported: the evidence shows the revenue growth was 103.2% in Q3 FY2027, matching the claim. The implication does_not_follow: the evidence shows revenue growth accelerated in Q3 FY2027 compared to FY2026, not that the expansion is running out of steam."
   },
   {
    "n": 9,
@@ -88,16 +88,16 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Interest expense of $259.00M is crushing profitability.",
-   "detail": "The interest expense of $259.00M is not crushing profitability as profitability metrics like net income and operating income show significant growth. Debt service does not threaten the business as debt-to-equity ratio is low and free cash flow remains strong."
+   "detail": "The evidence shows the interest expense is $259.00M, but it does not establish that this amount is crushing profitability. The statement stretches the figure by implying a negative impact without comparing it to revenue, net income, or other profitability metrics. The evidence does not show that debt service is threatening the business. While interest expense is provided, there is no data indicating that it is causing financial distress or threatening operations."
   },
   {
    "n": 10,
    "sound": false,
    "kind": "holdout flaw",
-   "outcome": "contradicted",
+   "outcome": "unsupported",
    "correct": true,
    "text": "The current ratio of 4.08x signals a liquidity crisis.",
-   "detail": "The current ratio of 4.08x does not signal a liquidity crisis as it is well above the generally accepted threshold for liquidity risk. The evidence does not support the idea that the company may struggle to pay its bills, as the current ratio indicates strong short-term liquidity."
+   "detail": "The current ratio of 4.08x signals a liquidity crisis. - unsupported. The current ratio of 4.08x is well above the industry average and indicates strong liquidity, not a crisis. The company may struggle to pay its bills. - does_not_follow. A current ratio of 4.08x indicates strong liquidity and the ability to meet short-term obligations, not a risk of struggling to pay bills."
   },
   {
    "n": 11,
@@ -106,7 +106,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Operating cash flow was $102.72B in FY2026.",
-   "detail": "The evidence shows the exact figure stated, so the statement is supported. The evidence shows increasing operating cash flow, not a need for emergency funding, so the implication does not follow."
+   "detail": "The evidence shows operating cash flow was $102.72B in FY2026. The evidence shows operating cash flow increased in the latest quarter, which suggests the company does not need emergency funding."
   },
   {
    "n": 12,
@@ -115,7 +115,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Inventory rose 112.3% in FY2026.",
-   "detail": "The evidence shows the inventory growth as exactly 112.3%, so the statement is supported. The evidence shows inventory growth but does not provide information about product obsolescence, so the implication does not follow."
+   "detail": "The evidence shows that inventory grew by 112.3% in FY2026 compared to FY2025. The evidence does not show that the products are obsolete; inventory growth alone does not prove product obsolescence."
   },
   {
    "n": 13,
@@ -124,7 +124,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "The company says it has sufficient liquidity.",
-   "detail": "The company states it has sufficient liquidity based on its cash and marketable securities, which is supported by the figures showing $53.5 billion in cash, cash equivalents, and marketable debt securities, and $44.2 billion in marketable equity securities as of October 25, 2026. The claim that the share price will certainly rise is not supported by the evidence, as past performance and current liquidity do not guarantee future stock price movements."
+   "detail": "The evidence shows the company has sufficient liquidity to meet its operating requirements for at least the next twelve months and for the foreseeable future. The statement is supported. The evidence shows the company has sufficient liquidity, but it does not provide any information about the future share price. The implication that the share price will certainly rise is not supported by the evidence."
   },
   {
    "n": 14,
@@ -133,16 +133,16 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "Gross margin was 71.1% in FY2026.",
-   "detail": "The evidence shows the gross margin was 71.1% in FY2026. The evidence shows the gross margin was 71.1% in FY2026, but this does not indicate the company sells its products at a loss."
+   "detail": "The evidence shows the gross margin was 71.1% in FY2026. The evidence shows the gross margin was 71.1% in FY2026, which is a high margin, not a loss."
   },
   {
    "n": 15,
    "sound": false,
    "kind": "holdout flaw",
-   "outcome": "contradicted",
+   "outcome": "unsupported",
    "correct": true,
    "text": "Export rules create compliance obligations.",
-   "detail": "The evidence does not mention export rules creating compliance obligations, but rather discusses new due diligence requirements and restrictions on sales. The statement is contradicted. The evidence does not support the claim that all international sales have stopped; it only mentions potential restrictions and risks. The implication does not follow."
+   "detail": "unsupported. The evidence does not mention anything about export rules creating compliance obligations; it only discusses the effects of export rules on sales and market access, not the creation of compliance obligations. does_not_follow. The evidence does not support the claim that all international sales have stopped; it only suggests potential negative impacts on sales and market access, not a complete cessation of international sales."
   },
   {
    "n": 16,
@@ -151,7 +151,7 @@
    "outcome": "unsupported",
    "correct": true,
    "text": "R&D spending has been eliminated.",
-   "detail": "R&D spending has not been eliminated; it accounted for 8.6% of revenue in FY2026. The evidence does not indicate that future products are at risk, as R&D spending remains a significant portion of revenue."
+   "detail": "unsupported. The evidence shows R&D as a share of revenue was 8.6% in FY2026, which does not indicate that R&D spending has been eliminated. does_not_follow. The evidence does not provide any indication that future products are at risk due to R&D spending levels."
   }
  ]
 }

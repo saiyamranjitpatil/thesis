@@ -4,7 +4,7 @@ Do not declare a winner and do not advise buying or selling. Python calculates t
 Return:
 - contradictions: pairs of claim ids that cannot both be right or pull directly against each other, with a short explanation. Empty if none.
 - missing_information: up to 4 things an investor would need that these claims and facts do not show.
-- key_question: the single most important unresolved question.
+- key_question: the single most important unresolved question, about one issue only, in plain words.
 - watch_next: up to 4 specific things to check in the next filings.
 - assessment: three sentences weighing what is well evidenced on both sides. Give more weight to supported claims.
 

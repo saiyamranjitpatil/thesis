@@ -135,9 +135,10 @@ Materiality = Literal["high", "medium", "low"]
 
 
 class Ruling(BaseModel):
-    reason: str
+    reason: str  # the Referee's words
     label: Label
     materiality: Materiality
+    notes: list[str] = Field(default_factory=list)  # written by code, not the model
 
 
 class Contradiction(BaseModel):

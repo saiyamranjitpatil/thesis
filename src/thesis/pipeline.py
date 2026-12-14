@@ -165,7 +165,7 @@ class Pipeline:
 
     def _synthesise(self, run_id: str, claims: list[ReportClaim], pack: EvidencePack,
                     progress: Progress, problems: list[str]) -> Synthesis | None:
-        audited = [(c.ref, c.checked, c.ruling.label, c.ruling.reason)
+        audited = [(c.ref, c.checked, c.ruling.label, " ".join([c.ruling.reason, *c.ruling.notes]))
                    for c in claims if c.ruling]
         if not audited:
             problems.append("No claim passed the checks, so no written assessment was made.")
