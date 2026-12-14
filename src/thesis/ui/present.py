@@ -91,6 +91,8 @@ def _claim(item: ReportClaim, report: Report) -> dict[str, Any]:
         "materiality": item.ruling.materiality if item.ruling else "",
         "notes": item.ruling.notes if item.ruling else [],
         "failures": [i.message for i in item.checked.issues if i.severity == "fail"],
+        # the first figure an agent cites is the one its claim rests on
+        "key": {"label": facts[0].label, "value": facts[0].display} if facts else None,
         "facts": [_fact(f) for f in facts],
         "passages": sorted(passages, key=lambda p: not p["quote"]),
     }
@@ -125,14 +127,13 @@ def _figures(financials: Financials) -> list[dict[str, str]]:
         fact = financials.get(metric, year)
         if fact is None:
             continue
-        change = financials.get(movement, year)
         latest, latest_change = _latest(financials, metric, movement)
+        recent = latest_change or latest
         out.append({
             "label": label, "value": fact.display, "period": year,
-            "change": signed(change) if change else "",
-            "latest": latest.display if latest else "",
-            "latest_period": latest.period if latest else "",
-            "latest_change": signed(latest_change) if latest_change else ""})
+            "recent": (signed(recent) if latest_change else recent.display) if recent else "",
+            "recent_label": ("Latest quarter" if recent.period.startswith("Q") else "Year to date")
+            if recent else ""})
     return out
 
 

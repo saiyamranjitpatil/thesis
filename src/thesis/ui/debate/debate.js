@@ -41,27 +41,25 @@ function company(v) {
     el("div", "", el("h1", "", c.name),
       el("div", "label", [c.exchange && c.ticker ? `${c.exchange}: ${c.ticker}` : c.ticker, c.industry].filter(Boolean).join(", "))),
     el("div", "figures", v.figures.map((f) => el("div", "figure",
-      el("div", "label", f.label),
+      el("div", "label", `${f.label}, ${f.period}`),
       el("div", "value mono", f.value),
-      el("div", "move mono", `${f.period} `, el("b", "", f.change)),
-      f.latest ? el("div", "move mono", `${f.latest_period} ${f.latest} `, el("b", "", f.latest_change)) : null))));
+      f.recent ? el("div", "label", `${f.recent_label} `, el("span", "mono", f.recent)) : null))));
 }
 
 function trace(t) {
   const node = (name, did) => el("div", "node", el("div", "name", name), el("div", "did", did));
-  const fork = (d) => svg("svg", { class: "fork", viewBox: "0 0 40 76", preserveAspectRatio: "none", "aria-hidden": "true" },
+  const fork = (d) => svg("svg", { class: "fork", viewBox: "0 0 40 72", preserveAspectRatio: "none", "aria-hidden": "true" },
     ...d.map((x) => svg("path", { d: x })));
   const root = el("section", "trace",
-    node("Evidence", `${count(t.facts, "figure")}, ${count(t.passages, "passage")} from ${count(t.filings, "filing")}`),
-    fork(["M0 38H16V16H32", "M16 38V60H32"]),
-    el("div", "pair", node("Bear", `${count(t.bear, "claim")}, without seeing the Bull`),
-      node("Bull", `${count(t.bull, "claim")}, without seeing the Bear`)),
-    fork(["M0 16H16V38H32", "M0 60H16V38"]),
-    node("Code checks", `${t.passed} of ${t.total} passed` + (t.fixed ? `, ${t.fixed} after one fix` : "")),
+    node("Evidence", `${t.facts} figures, ${count(t.passages, "passage")}`),
+    fork(["M0 36H20V17H40", "M20 36V55H40"]),
+    el("div", "pair", node("Bear", count(t.bear, "claim")), node("Bull", count(t.bull, "claim"))),
+    fork(["M0 17H20V36H40", "M0 55H20V36"]),
+    node("Code checks", `${t.passed} of ${t.total} passed`),
     el("div", "wire"),
-    node("Referee", `${count(t.audited, "claim")} judged, author hidden`),
+    node("Referee", `${t.audited} judged blind`),
     el("div", "wire"),
-    node("Verdict", "Calculated from the ratings"));
+    node("Verdict", "Calculated"));
   root.setAttribute("aria-label", "How this report was made");
   return root;
 }
@@ -101,126 +99,142 @@ function ruler(v) {
 
 function verdict(v) {
   const side = (name, n) => el("div", "", el("div", "label", name), el("div", "value", n.toFixed(2)));
-  return el("section", "verdict",
+  return el("section", "verdict glass",
     el("h2", "", v.headline),
-    el("p", "sub", "This compares how well each side's claims held up against the filings. It is not a view on the share price."),
-    el("div", "scores", side("Bear strength", v.bear), side("Bull strength", v.bull)),
+    el("div", "scores", side("Bear", v.bear), side("Bull", v.bull)),
     ruler(v),
-    el("div", "why",
-      el("div", "", el("b", "", "How to read it"),
-        "Strength runs from 0 to 1. It rises when claims are supported and important. The marker shows the gap; under "
-        + `${v.band} counts as mixed.`),
-      el("div", "", el("b", "", "Confidence: not yet calibrated"),
-        v.notes.length ? v.notes.join(" ") + " " : "",
-        "Ratings can shift between runs, and how much has not been measured yet.")));
+    el("details", "more", el("summary", "", "Confidence not yet measured"),
+      el("p", "", [...v.notes, "Ratings can shift between runs, and how much has not been measured yet."].join(" ")),
+      el("p", "", "Each side scores 0 to 1 for how well its claims held up against the filings. "
+        + `A gap under ${v.band} counts as mixed. This is not a view on the share price.`)));
 }
 
+const sentence = (x) => x[0].toUpperCase() + x.slice(1);
+const part = (title, text, cls) => (text ? [el("h4", "", title), el("p", cls || "", text)] : null);
+
+function ruling(c) {
+  const failed = c.status === "failed_checks";
+  const box = (title, items) => (items.length ? el("div", "note", el("span", "label", title), items.map((x) => el("p", "", x))) : null);
+  return [
+    // code findings first: they are more reliable than the model's explanation
+    box("Failed a code check", c.failures),
+    box("Found by code", c.notes),
+    part(c.reason && !failed ? "Referee's explanation" : "What this means", failed || !c.reason ? c.meaning : c.reason, "lead"),
+    part("Importance to the company", c.materiality && sentence(c.materiality)),
+  ];
+}
+function argument(c) {
+  return [
+    el("p", "lead", c.statement),
+    part("What it concludes", c.implication), part("Its own counterpoint", c.counterpoint),
+    part("What would prove it wrong", c.disproof), part("Type of claim", c.kind),
+    c.repaired ? part("Corrected once", "Code rejected the first draft, and the agent fixed it.") : null,
+  ];
+}
 function evidence(c) {
-  const box = el("div", "wide");
-  if (c.facts.length) {
-    const body = el("tbody", "", c.facts.map((f) => el("tr", "",
-      el("td", "", f.label, f.note ? el("span", "note", f.note) : null),
-      el("td", "per", f.period),
-      el("td", "num", f.value),
-      el("td", "", link(f.url, f.calculated ? `Calculated from ${f.form}` : f.form)))));
-    const th = (t, cls) => el("th", cls || "", t);
-    box.append(el("h4", "", "Figures cited"), el("div", "scroll", el("table", "",
-      el("thead", "", el("tr", "", th("Measure"), th("Period"), th("Value", "num"), th("Source"))), body)));
-  }
-  c.passages.forEach((p) => {
-    const d = el("details", "passage",
-      el("summary", "", `${p.section}, filed ${p.filed}${p.quote ? ", quoted by the claim" : ""}`),
-      el("blockquote", "", p.before, p.quote ? el("mark", "", p.quote) : null, p.after),
-      link(p.url, "Open the filing on sec.gov"));
-    d.open = Boolean(p.quote);
-    box.append(d);
-  });
-  return box;
+  return [
+    c.facts.map((f) => el("div", "fact", el("span", "", f.label), el("span", "num", f.value),
+      el("span", "meta", `${f.period}, `, link(f.url, f.calculated ? `calculated from ${f.form}` : f.form), f.note ? `. ${f.note}` : ""))),
+    c.passages.map((p) => {
+      const d = el("details", "passage", el("summary", "", `${p.section}, ${p.filed}`),
+        el("blockquote", "", p.before, p.quote ? el("mark", "", p.quote) : null, p.after),
+        link(p.url, "Open the filing on sec.gov"));
+      d.open = Boolean(p.quote);
+      return d;
+    }),
+  ];
 }
 
-function detail(c, name) {
-  const agent = el("div", "",
-    el("h4", "", `${name}'s claim (${c.kind.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())})`), el("p", "", c.statement),
-    c.implication ? [el("h4", "", "What the agent concludes"), el("p", "soft", c.implication)] : null,
-    c.counterpoint ? [el("h4", "", "Its own counterpoint"), el("p", "soft", c.counterpoint)] : null,
-    c.disproof ? [el("h4", "", "What would prove it wrong"), el("p", "soft", c.disproof)] : null);
-  const referee = el("div", "", el("h4", "", c.status === "failed_checks" ? "Code checks" : "Referee's ruling"),
-    el("p", "", c.status === "failed_checks" || !c.reason ? c.meaning : c.reason),
-    c.failures.length ? [el("h4", "", "What failed"), el("ul", "", c.failures.map((x) => el("li", "", x)))] : null,
-    c.notes.length ? [el("h4", "", "Added by code"), el("ul", "", c.notes.map((x) => el("li", "", x)))] : null,
-    c.materiality ? [el("h4", "", "Importance to the company"), el("p", "soft", c.materiality[0].toUpperCase() + c.materiality.slice(1))] : null,
-    c.repaired ? [el("h4", "", "Corrected once"), el("p", "soft", "Code rejected the first draft, and the agent fixed it.")] : null);
-  return el("div", "detail", agent, referee, evidence(c));
+// The browser's own dialog gives Escape to close, trapped focus and focus return.
+function openSheet(c, root, opener) {
+  const sheet = el("dialog", "glass");
+  sheet.setAttribute("aria-label", c.title);
+  const panel = el("div", "panel");
+  panel.tabIndex = 0;
+  panel.setAttribute("role", "tabpanel");
+  const tabs = el("div", "tabs");
+  tabs.setAttribute("role", "tablist");
+  const views = [["Ruling", ruling], ["Argument", argument], ["Evidence", evidence]];
+  const pick = (i) => {
+    [...tabs.children].forEach((t, n) => { t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+    panel.setAttribute("aria-label", views[i][0]);
+    panel.replaceChildren(...views[i][1](c).flat(3).filter(Boolean));
+    panel.scrollTop = 0;
+  };
+  views.forEach(([name], i) => {
+    const t = el("button", "", name);
+    t.type = "button"; t.setAttribute("role", "tab");
+    t.onclick = () => pick(i);
+    t.onkeydown = (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = (i + step + views.length) % views.length;
+      pick(next); tabs.children[next].focus();
+    };
+    tabs.append(t);
+  });
+  const close = el("button", "close", svg("svg", { width: 16, height: 16, viewBox: "0 0 16 16", "aria-hidden": "true" },
+    svg("path", { d: "M3 3l10 10m0-10L3 13", stroke: "currentColor", "stroke-width": 1.5 })));
+  close.type = "button"; close.setAttribute("aria-label", "Close");
+  close.onclick = () => sheet.close();
+  sheet.onclick = (e) => { if (e.target === sheet) sheet.close(); };
+  sheet.onclose = () => { sheet.remove(); opener.focus(); };
+  sheet.append(el("div", "top", el("div", "bar", el("span", "label", NAMES[c.side]), close), el("h3", "", c.title),
+    el("div", "rating", shape(c.status), c.status === "partly_supported" ? "Partly supported" : c.word), tabs), panel);
+  pick(0);
+  root.append(sheet);
+  sheet.showModal();
+  tabs.children[0].focus({ focusVisible: false });
 }
 
 const NAMES = { bear: "Bear", bull: "Bull" };
 
-function claims(v) {
-  const root = el("section", "");
-  root.append(el("div", "heads",
-    el("div", "bear", el("h3", "", "Bear"), el("p", "", v.summaries.bear)),
-    el("div", "ref", el("h3", "", "Referee"), el("p", "", "Select a claim to see the ruling and its evidence")),
-    el("div", "bull", el("h3", "", "Bull"), el("p", "", v.summaries.bull))));
-  let open = null; // { button, panel }
-  const close = () => {
-    if (!open) return;
-    open.button.setAttribute("aria-expanded", "false");
-    open.panel.remove();
-    open = null;
-  };
-  const button = (c, row) => {
+function claims(v, root) {
+  const board = el("section", "board", el("div", "pillar glass"),
+    el("div", "heads", el("h3", "bear", "Bear"), el("h3", "ref", "Referee"), el("h3", "bull", "Bull")));
+  const button = (c) => {
     const faded = ["unsupported", "contradicted", "failed_checks"].includes(c.status);
-    const text = el("span", "text", el("span", "who", NAMES[c.side]), el("span", "title", c.title), el("span", "line", c.statement));
+    const text = el("span", "text", el("span", "who", NAMES[c.side]), el("span", "title", c.title),
+      c.key ? el("span", "key", `${c.key.label} `, el("b", "", c.key.value)) : null);
     const mark = el("span", "mark", c.side === "bear" ? [el("span", "", c.word), shape(c.status)] : [shape(c.status), el("span", "", c.word)]);
     const b = el("button", `claim ${c.side}${faded ? " out" : ""}`, c.side === "bear" ? [text, mark] : [mark, text]);
     b.type = "button";
-    b.setAttribute("aria-expanded", "false");
-    b.onclick = () => {
-      const same = open && open.button === b;
-      close();
-      if (same) return;
-      const panel = detail(c, NAMES[c.side]);
-      panel.id = `detail-${c.ref}`;
-      b.setAttribute("aria-expanded", "true");
-      b.setAttribute("aria-controls", panel.id);
-      row.after(panel);
-      open = { button: b, panel };
-    };
+    b.setAttribute("aria-haspopup", "dialog");
+    b.onclick = () => openSheet(c, root, b);
     return b;
   };
   const { bear, bull } = v.claims;
   for (let i = 0; i < Math.max(bear.length, bull.length); i += 1) {
-    const row = el("div", "row");
-    row.append(bear[i] ? button(bear[i], row) : el("span", "claim"), bull[i] ? button(bull[i], row) : "");
-    root.append(row);
+    board.append(el("div", "row", bear[i] ? button(bear[i]) : el("span", "claim bear"), bull[i] ? button(bull[i]) : null));
   }
-  return root;
+  return board;
 }
 
 function closing(v) {
   const s = v.synthesis;
   if (!s) return el("p", "notice", "The Referee's written assessment is not available for this run.");
   const titles = Object.fromEntries([...v.claims.bear, ...v.claims.bull].map((c) => [c.ref, `${NAMES[c.side]}: ${c.title}`]));
-  const list = (title, items) => (items.length ? [el("h4", "", title), el("ul", "", items.map((x) => el("li", "", x)))] : null);
+  const fold = (title, body) => el("details", "more", el("summary", "", title), body);
+  const list = (title, items) => (items.length ? fold(title, el("ul", "", items.map((x) => el("li", "", x)))) : null);
   return el("section", "closing",
-    el("div", "", el("h3", "", "The Referee's assessment"), el("p", "big", s.assessment),
-      s.key_question ? [el("h4", "", "The question that matters most"), el("p", "soft", s.key_question)] : null),
-    el("div", "", list("Claims that pull against each other", s.contradictions.map((c) =>
-      `${titles[c.claim_a] || c.claim_a} / ${titles[c.claim_b] || c.claim_b}. ${c.explanation}`)),
-    list("What is missing", s.missing_information), list("Check in the next filings", s.watch_next)));
+    el("div", "", el("h3", "", "The question that matters most"), el("p", "question", s.key_question)),
+    el("div", "folds", fold("Referee's assessment", el("p", "", s.assessment)),
+      list("Claims in conflict", s.contradictions.map((c) =>
+        `${titles[c.claim_a] || c.claim_a} / ${titles[c.claim_b] || c.claim_b}. ${c.explanation}`)),
+      list("What is missing", s.missing_information), list("What to check next", s.watch_next)));
 }
 
 export default function ({ data, parentElement }) {
   const root = parentElement.querySelector("#thesis-debate");
   const v = data;
   const stamp = JSON.stringify([v.run.id, v.run.created]);
-  if (root.dataset.stamp === stamp) return; // keep an opened claim open when the page refreshes
+  if (root.dataset.stamp === stamp) return; // keep an opened sheet when the page refreshes
   root.dataset.stamp = stamp;
   root.replaceChildren(
     ...(v.run.older_referee ? [el("p", "notice", "This run was judged by an earlier version of the Referee with known mistakes. Prefer a newer run.")] : []),
     ...v.problems.map((p) => el("p", "notice", p)),
-    company(v), trace(v.trace), verdict(v.verdict), claims(v), closing(v),
+    company(v), verdict(v.verdict), trace(v.trace), claims(v, root), closing(v),
     el("footer", "foot", el("span", "", "Research tool only, not financial advice."),
-      el("span", "", "Written by AI and checked against SEC filings. Explanations can still be wrong."),
-      el("span", "mono", `${v.run.model} run ${v.run.id}`)));
+      el("span", "", "AI explanations can be wrong."),
+      el("span", "", `${v.run.model}, run ${v.run.id}`)));
 }
