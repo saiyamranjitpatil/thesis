@@ -34,7 +34,8 @@ NOT_FROM_RISK_FACTORS = {"Outlook", "Demand and growth", "Margins", "Advantages"
 # metric -> how many of the most recent fiscal years to show
 ANNUAL_ROWS: tuple[tuple[str, int], ...] = (
     ("revenue", 5), ("revenue_growth", 3), ("gross_margin", 3), ("gross_margin_change", 1),
-    ("operating_margin", 3), ("net_income", 3), ("net_income_growth", 2), ("net_margin", 1),
+    ("operating_margin", 3), ("operating_margin_change", 1),
+    ("net_income", 3), ("net_income_growth", 2), ("net_margin", 1),
     ("eps_diluted", 2), ("operating_cash_flow", 2), ("capex", 2), ("capex_growth", 1),
     ("free_cash_flow", 3), ("cash_conversion", 2), ("rd_intensity", 1), ("inventory", 2),
     ("inventory_growth", 1), ("receivables", 2), ("receivables_growth", 1), ("buybacks", 1),
@@ -105,11 +106,18 @@ def select_facts(financials: Financials) -> list[Fact]:
     return chosen
 
 
+def _is_prose(text: str) -> bool:
+    """False for table remnants; the figures already come from XBRL."""
+    words = text.split()
+    lettered = sum(any(c.isalpha() for c in w) for w in words)
+    return (sum(c.isdigit() for c in text) < 0.09 * len(text)
+            and lettered >= 0.78 * len(words))
+
+
 def select_passages(passages: list[Passage],
                     budget: int = PASSAGE_BUDGET_CHARS) -> list[Passage]:
     """Round-robin across topics until the budget is spent, favouring recent documents."""
-    # Table remnants are unreadable as evidence; the figures already come from XBRL.
-    passages = [p for p in passages if sum(c.isdigit() for c in p.text) < 0.09 * len(p.text)]
+    passages = [p for p in passages if _is_prose(p.text)]
     if not passages:
         return []
     index = PassageIndex(passages)

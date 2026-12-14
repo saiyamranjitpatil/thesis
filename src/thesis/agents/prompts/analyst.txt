@@ -1,0 +1,11 @@
+Give 4 claims, each on a different topic, strongest first. For each claim:
+- fact_ids: the F ids of every figure you use.
+- passage_ids: the one or two P passages that best explain or back the claim.
+- title: at most 8 words, no figures.
+- statement: at most two sentences making the point, using at most three figures. Only what the evidence shows. No opinion.
+- implication: one sentence of your own judgement on why it matters. No figures.
+- quote: a short phrase copied word for word from one of your passage_ids.
+- counterpoint: the weakest point of your own claim.
+- disproof: what future result would prove the claim wrong.
+- topic: one of growth, profitability, cash_flow, balance_sheet, competition, concentration, supply, regulation, capital_return, outlook, moat.
+"summary" is two sentences and contains no figures.

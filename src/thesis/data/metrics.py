@@ -294,9 +294,8 @@ def _derive_change(b: _Builder, period: str, prior: str) -> None:
         now, before = b.get(key, period), b.get(key, prior)
         if now and before:
             b.derived(f"{key}_change", f"{label} change vs {prior} (points)",
-                      now.value - before.value, "percent", now,
-                      f"{key} - {key}[{prior}]", [now, before],
-                      "Difference in percentage points.")
+                      now.value - before.value, "points", now,
+                      f"{key} - {key}[{prior}]", [now, before])
 
 
 def build_financials(company: Company, payload: dict) -> Financials:

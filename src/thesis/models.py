@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
-Unit = Literal["USD", "USD/share", "shares", "percent", "ratio"]
+Unit = Literal["USD", "USD/share", "shares", "percent", "points", "ratio"]
 
 
 class Source(BaseModel):
@@ -42,6 +42,8 @@ def format_value(value: float, unit: Unit) -> str:
     v = abs(value)
     if unit == "percent":
         return f"{sign}{v:.1f}%"
+    if unit == "points":
+        return f"{sign}{v:.1f} points"
     if unit == "ratio":
         return f"{sign}{v:.2f}x"
     if unit == "USD/share":
@@ -94,3 +96,59 @@ class FilingText(BaseModel):
     passages: list[Passage]
     documents: list[Source]
     warnings: list[str] = Field(default_factory=list)
+
+
+Side = Literal["bull", "bear"]
+ClaimKind = Literal["historical_fact", "management_guidance", "interpretation"]
+Topic = Literal["growth", "profitability", "cash_flow", "balance_sheet", "competition",
+                "concentration", "supply", "regulation", "capital_return", "outlook", "moat"]
+
+
+class Claim(BaseModel):
+    title: str
+    statement: str  # what the evidence shows
+    implication: str = ""  # why it matters; always AI interpretation
+    evidence_ids: list[str] = Field(min_length=1)
+    topic: Topic
+    quote: str = ""
+    counterpoint: str = ""
+    disproof: str = ""
+    kind: ClaimKind = "interpretation"  # assigned by code, never by the model
+
+    @model_validator(mode="before")
+    @classmethod
+    def merge_citations(cls, data):
+        """Models cite figures and passages separately; store them as one list."""
+        if isinstance(data, dict) and "evidence_ids" not in data:
+            refs = [*data.get("fact_ids", []), *data.get("passage_ids", [])]
+            data = {**data, "evidence_ids": list(dict.fromkeys(refs))}
+        return data
+
+
+class Thesis(BaseModel):
+    summary: str
+    claims: list[Claim] = Field(min_length=3, max_length=5)
+
+
+Label = Literal["supported", "partly_supported", "unsupported", "contradicted"]
+Materiality = Literal["high", "medium", "low"]
+
+
+class Ruling(BaseModel):
+    reason: str
+    label: Label
+    materiality: Materiality
+
+
+class Contradiction(BaseModel):
+    claim_a: str
+    claim_b: str
+    explanation: str
+
+
+class Synthesis(BaseModel):
+    contradictions: list[Contradiction] = Field(default_factory=list)
+    missing_information: list[str] = Field(default_factory=list)
+    key_question: str
+    watch_next: list[str] = Field(default_factory=list)
+    assessment: str
