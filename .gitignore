@@ -11,3 +11,6 @@ __pycache__/
 *.sqlite3
 .DS_Store
 .streamlit/secrets.toml
+
+# design reference only; not our work
+/References/

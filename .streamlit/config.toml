@@ -1,0 +1,34 @@
+[server]
+address = "127.0.0.1"       # this Mac only
+headless = true
+enableStaticServing = true  # serves the bundled fonts from static/
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#F4F5F2"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#0A0A0B"
+textColor = "#F4F5F2"
+borderColor = "#2B2B30"
+linkColor = "#F4F5F2"
+baseRadius = "2px"
+font = "Geist, system-ui, sans-serif"
+codeFont = "'Geist Mono', ui-monospace, monospace"
+
+[[theme.fontFaces]]
+family = "Geist"
+url = "app/static/fonts/Geist-Variable.woff2"
+style = "normal"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Geist Mono"
+url = "app/static/fonts/GeistMono-Variable.woff2"
+style = "normal"
+weight = "100 900"
